@@ -1,0 +1,4 @@
+# After a restart in the computer's turn, the computer continues.
+state
+wait-computer
+state

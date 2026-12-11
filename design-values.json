@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "units": "points; x and y are measured from the top-left corner of the parent",
+  "window": { "width": 1000, "height": 720, "resizable": false },
+  "font": { "family": "macOS system font", "fallback": "none" },
+  "colors": {
+    "background": "#262522",
+    "panel": "#312F2B",
+    "control": "#45423D",
+    "controlPressed": "#57534C",
+    "primary": "#4A7331",
+    "primaryPressed": "#3C5F27",
+    "text": "#F2F0EB",
+    "textSecondary": "#B8B3A8",
+    "focusRing": "#9CCB74",
+    "scrim": "#000000",
+    "lightSquare": "#EBD9B8",
+    "darkSquare": "#AD7F5A",
+    "coordinateOnLight": "#7A5233",
+    "coordinateOnDark": "#2F190B",
+    "lastMove": "#D9C64A",
+    "selected": "#7FA650",
+    "check": "#D9534F",
+    "legalMarker": "#1B1B1B"
+  },
+  "opacity": { "scrim": 0.6, "lastMove": 0.55, "selected": 0.8, "check": 0.8, "legalMarker": 0.35, "disabled": 0.4 },
+  "cornerRadius": { "board": 0, "panel": 8, "control": 8, "card": 12 },
+  "text": {
+    "status": { "size": 17, "weight": "semibold", "color": "text", "align": "left" },
+    "move": { "size": 14, "weight": "regular", "color": "text", "align": "left" },
+    "moveNumber": { "size": 14, "weight": "regular", "color": "textSecondary", "align": "left" },
+    "button": { "size": 14, "weight": "medium", "color": "text", "align": "center" },
+    "cardTitle": { "size": 20, "weight": "semibold", "color": "text", "align": "left" },
+    "cardLabel": { "size": 13, "weight": "regular", "color": "textSecondary", "align": "left" },
+    "coordinate": { "size": 12, "weight": "semibold", "align": "left" }
+  },
+  "main": {
+    "board": { "x": 40, "y": 40, "width": 640, "height": 640, "squareSize": 80 },
+    "status": { "x": 720, "y": 40, "width": 240, "height": 64, "paddingX": 12, "background": "panel" },
+    "moveList": {
+      "x": 720, "y": 120, "width": 240, "height": 448, "background": "panel",
+      "paddingX": 12, "paddingY": 8, "rowHeight": 27,
+      "numberWidth": 40, "whiteWidth": 88, "blackWidth": 88
+    },
+    "undoButton": { "x": 720, "y": 584, "width": 112, "height": 40, "background": "control" },
+    "flipButton": { "x": 848, "y": 584, "width": 112, "height": 40, "background": "control" },
+    "newGameButton": { "x": 720, "y": 640, "width": 240, "height": 40, "background": "primary" }
+  },
+  "square": {
+    "pieceSize": 72,
+    "coordinatePadding": 4,
+    "legalDotDiameter": 24,
+    "legalRingDiameter": 72,
+    "legalRingLineWidth": 6
+  },
+  "newGameCard": {
+    "x": 300, "y": 200, "width": 400, "height": 320, "background": "panel",
+    "title": { "x": 24, "y": 24, "width": 352, "height": 28 },
+    "opponentLabel": { "x": 24, "y": 72, "width": 352, "height": 16 },
+    "computerOption": { "x": 24, "y": 96, "width": 168, "height": 40 },
+    "twoPlayersOption": { "x": 208, "y": 96, "width": 168, "height": 40 },
+    "sideLabel": { "x": 24, "y": 152, "width": 352, "height": 16 },
+    "whiteOption": { "x": 24, "y": 176, "width": 168, "height": 40 },
+    "blackOption": { "x": 208, "y": 176, "width": 168, "height": 40 },
+    "cancelButton": { "x": 24, "y": 256, "width": 168, "height": 40, "background": "control" },
+    "startButton": { "x": 208, "y": 256, "width": 168, "height": 40, "background": "primary" },
+    "optionBackground": "control",
+    "optionPressedBackground": "controlPressed",
+    "optionSelectedBackground": "primary",
+    "optionSelectedPressedBackground": "primaryPressed"
+  },
+  "promotionCard": {
+    "x": 160, "y": 304, "width": 400, "height": 112, "background": "panel",
+    "firstOption": { "x": 16, "y": 16 },
+    "optionSize": 80, "optionGap": 16, "pieceSize": 72,
+    "optionBackground": "lightSquare",
+    "optionPressedBackground": "controlPressed",
+    "order": ["queen", "rook", "bishop", "knight"]
+  },
+  "focusRing": { "lineWidth": 2, "offset": 2 }
+}

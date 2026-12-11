@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "mode": "two-players",
+  "humanSide": "white",
+  "flipped": false,
+  "moves": [
+    "e2e4",
+    "e7e5",
+    "d1h5",
+    "b8c6",
+    "h5f7"
+  ]
+}

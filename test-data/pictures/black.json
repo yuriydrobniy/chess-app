@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "mode": "computer",
+  "humanSide": "black",
+  "flipped": true,
+  "moves": [
+    "b1c3",
+    "d7d5",
+    "d2d4"
+  ]
+}

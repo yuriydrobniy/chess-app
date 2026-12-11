@@ -1,0 +1,103 @@
+state at line 2
+status: White to move
+board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: -
+check: -
+moves: -
+card: new-game opponent=computer side=white cancel=off
+buttons: undo=off flip=off new-game=off
+saved: none
+
+state at line 6
+status: White to move
+board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: -
+check: -
+moves: -
+card: new-game opponent=computer side=white cancel=off
+buttons: undo=off flip=off new-game=off
+saved: none
+
+state at line 10
+status: White to move
+board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: -
+check: -
+moves: -
+card: none
+buttons: undo=off flip=on new-game=on
+saved: two-players white false
+
+state at line 13
+status: White to move
+board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
+bottom: white
+selected: e2
+legal: e3 e4
+last-move: -
+check: -
+moves: -
+card: none
+buttons: undo=off flip=on new-game=on
+saved: two-players white false
+
+state at line 18
+status: White to move
+board: rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: e7 e5
+check: -
+moves: e4 e5
+card: none
+buttons: undo=on flip=on new-game=on
+saved: two-players white false e2e4 e7e5
+
+state at line 24
+status: White to move
+board: r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR
+bottom: white
+selected: -
+legal: -
+last-move: b8 c6
+check: -
+moves: e4 e5 Qh5 Nc6
+card: none
+buttons: undo=on flip=on new-game=on
+saved: two-players white false e2e4 e7e5 d1h5 b8c6
+
+state at line 27
+status: Black to move
+board: rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR
+bottom: white
+selected: -
+legal: -
+last-move: d1 h5
+check: -
+moves: e4 e5 Qh5
+card: none
+buttons: undo=on flip=on new-game=on
+saved: two-players white false e2e4 e7e5 d1h5
+
+state at line 29
+status: Black to move
+board: rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR
+bottom: white
+selected: -
+legal: -
+last-move: d1 h5
+check: -
+moves: e4 e5 Qh5
+card: none
+buttons: undo=on flip=on new-game=on
+saved: two-players white false e2e4 e7e5 d1h5

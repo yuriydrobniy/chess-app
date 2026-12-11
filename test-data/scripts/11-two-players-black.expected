@@ -1,0 +1,25 @@
+state at line 2
+status: Black to move
+board: rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR
+bottom: black
+selected: -
+legal: -
+last-move: d2 d4
+check: -
+moves: d4
+card: none
+buttons: undo=on flip=on new-game=on
+saved: two-players black true d2d4
+
+state at line 4
+status: Black to move
+board: rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: d2 d4
+check: -
+moves: d4
+card: none
+buttons: undo=on flip=on new-game=on
+saved: two-players white false d2d4

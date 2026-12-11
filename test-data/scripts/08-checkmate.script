@@ -1,0 +1,15 @@
+# Two players: the game ends, nothing can be selected, undo continues the game.
+button two-players
+button start
+click f2
+click f3
+click e7
+click e5
+click g2
+click g4
+drag d8 h4
+state
+click a2
+state
+key cmd-z
+state

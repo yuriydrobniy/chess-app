@@ -1,0 +1,9 @@
+01-start	start	normal
+02-selected	opening	selected:f3
+03-new-game	opening	new-game
+04-promotion	promotion	promotion:b7a8
+05-check	check	normal
+06-checkmate	checkmate	normal
+07-black-side	black	normal
+08-thinking	thinking	normal
+09-long-draw	long-draw	normal

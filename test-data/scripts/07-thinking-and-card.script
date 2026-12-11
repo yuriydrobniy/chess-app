@@ -1,0 +1,17 @@
+# The computer moves while the New Game card is open.
+key cmd-n
+state
+wait-computer
+state
+key escape
+state
+# Start during the computer's turn throws its result away.
+click e1
+click g1
+state
+key cmd-n
+button black
+button start
+state
+wait-computer
+state

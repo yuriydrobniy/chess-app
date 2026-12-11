@@ -1,0 +1,29 @@
+# First launch: the New Game card is open and Cancel is disabled.
+state
+key escape
+button cancel
+key cmd-z
+state
+button two-players
+button black
+key return
+state
+# Clicks and a drag in a two-player game.
+click e2
+state
+click e4
+drag e7 e5
+click g1
+click g1
+state
+key escape
+click d1
+click h5
+click b8
+click c6
+state
+# Undo takes back one half-move.
+key cmd-z
+state
+restart
+state

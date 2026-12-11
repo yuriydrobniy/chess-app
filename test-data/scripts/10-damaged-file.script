@@ -1,0 +1,4 @@
+# A saved game with an illegal move is damaged: behave like the first launch.
+state
+key escape
+state

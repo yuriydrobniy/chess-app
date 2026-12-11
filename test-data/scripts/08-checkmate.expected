@@ -1,0 +1,38 @@
+state at line 11
+status: Checkmate. Black wins.
+board: rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: d8 h4
+check: e1
+moves: f3 e5 g4 Qh4#
+card: none
+buttons: undo=on flip=on new-game=on
+saved: two-players white false f2f3 e7e5 g2g4 d8h4
+
+state at line 13
+status: Checkmate. Black wins.
+board: rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: d8 h4
+check: e1
+moves: f3 e5 g4 Qh4#
+card: none
+buttons: undo=on flip=on new-game=on
+saved: two-players white false f2f3 e7e5 g2g4 d8h4
+
+state at line 15
+status: Black to move
+board: rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: g2 g4
+check: -
+moves: f3 e5 g4
+card: none
+buttons: undo=on flip=on new-game=on
+saved: two-players white false f2f3 e7e5 g2g4

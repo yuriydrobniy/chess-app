@@ -1,0 +1,17 @@
+#!/bin/bash
+# Draws the 9 screen states with the built app into reference-pictures/ in the project folder.
+# After a person has approved them, copy that folder into the package as design/.
+#   bash spec/make-pictures.sh
+set -euo pipefail
+SPEC="$(cd "$(dirname "$0")" && pwd)"
+[ "$(basename "$SPEC")" = "spec" ] || { echo "Put the package in a folder named spec inside the project folder." >&2; exit 2; }
+cd "$(dirname "$SPEC")"
+
+APP="build/Local Chess.app/Contents/MacOS/LocalChess"
+[ -x "$APP" ] || { echo "Run bash spec/build.sh first" >&2; exit 2; }
+mkdir -p reference-pictures
+while IFS=$'\t' read -r NAME GAME STATE; do
+  [ -n "$NAME" ] || continue
+  "$APP" --snapshot "spec/test-data/pictures/$GAME.json" "$STATE" "reference-pictures/$NAME.png" < /dev/null
+  echo "reference-pictures/$NAME.png"
+done < spec/test-data/pictures/cases.tsv

@@ -1,0 +1,90 @@
+state at line 5
+status: White to move
+board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
+bottom: white
+selected: e2
+legal: e3 e4
+last-move: -
+check: -
+moves: -
+card: none
+buttons: undo=off flip=on new-game=on
+saved: two-players white false
+
+state at line 7
+status: White to move
+board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: -
+check: -
+moves: -
+card: none
+buttons: undo=off flip=on new-game=on
+saved: two-players white false
+
+state at line 9
+status: White to move
+board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: -
+check: -
+moves: -
+card: none
+buttons: undo=off flip=on new-game=on
+saved: two-players white false
+
+state at line 12
+status: White to move
+board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: -
+check: -
+moves: -
+card: none
+buttons: undo=off flip=on new-game=on
+saved: two-players white false
+
+state at line 15
+status: White to move
+board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
+bottom: white
+selected: b1
+legal: a3 c3
+last-move: -
+check: -
+moves: -
+card: none
+buttons: undo=off flip=on new-game=on
+saved: two-players white false
+
+state at line 17
+status: Black to move
+board: rnbqkbnr/pppppppp/8/8/8/N7/PPPPPPPP/R1BQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: b1 a3
+check: -
+moves: Na3
+card: none
+buttons: undo=on flip=on new-game=on
+saved: two-players white false b1a3
+
+state at line 19
+status: Black to move
+board: rnbqkbnr/pppppppp/8/8/8/N7/PPPPPPPP/R1BQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: b1 a3
+check: -
+moves: Na3
+card: none
+buttons: undo=on flip=on new-game=on
+saved: two-players white false b1a3

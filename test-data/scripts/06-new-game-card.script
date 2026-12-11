@@ -1,0 +1,22 @@
+# The New Game card does not change the current game until Start.
+click f3
+key cmd-n
+state
+key cmd-z
+key cmd-f
+button two-players
+button black
+state
+click-point 20 20
+key escape
+state
+key cmd-n
+state
+button two-players
+key escape
+key cmd-n
+button black
+button two-players
+button computer
+key return
+state

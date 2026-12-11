@@ -1,0 +1,64 @@
+state at line 4
+status: White to move
+board: r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R
+bottom: white
+selected: -
+legal: -
+last-move: g8 f6
+check: -
+moves: e4 e5 Nf3 Nc6 Bc4 Nf6
+card: new-game opponent=computer side=white cancel=on
+buttons: undo=off flip=off new-game=off
+saved: computer white false e2e4 e7e5 g1f3 b8c6 f1c4 g8f6
+
+state at line 9
+status: White to move
+board: r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R
+bottom: white
+selected: -
+legal: -
+last-move: g8 f6
+check: -
+moves: e4 e5 Nf3 Nc6 Bc4 Nf6
+card: new-game opponent=two-players side=white cancel=on
+buttons: undo=off flip=off new-game=off
+saved: computer white false e2e4 e7e5 g1f3 b8c6 f1c4 g8f6
+
+state at line 12
+status: White to move
+board: r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R
+bottom: white
+selected: -
+legal: -
+last-move: g8 f6
+check: -
+moves: e4 e5 Nf3 Nc6 Bc4 Nf6
+card: none
+buttons: undo=on flip=on new-game=on
+saved: computer white false e2e4 e7e5 g1f3 b8c6 f1c4 g8f6
+
+state at line 14
+status: White to move
+board: r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R
+bottom: white
+selected: -
+legal: -
+last-move: g8 f6
+check: -
+moves: e4 e5 Nf3 Nc6 Bc4 Nf6
+card: new-game opponent=computer side=white cancel=on
+buttons: undo=off flip=off new-game=off
+saved: computer white false e2e4 e7e5 g1f3 b8c6 f1c4 g8f6
+
+state at line 22
+status: Computer is thinking…
+board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
+bottom: black
+selected: -
+legal: -
+last-move: -
+check: -
+moves: -
+card: none
+buttons: undo=off flip=on new-game=on
+saved: computer black true

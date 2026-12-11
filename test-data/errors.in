@@ -1,0 +1,17 @@
+play	rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	e2e5
+play	rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	e2e4 e2e4
+hello
+play	not a position	e2e4
+best	rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	f2f3 e7e5 g2g4 d8h4
+play	rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	f2f3 e7e5 g2g4 d8h4 a2a3
+play	rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1 f6g8 e2e4
+play	8/P6k/8/8/8/8/8/K7 w - - 0 1	a7a8
+eval	8/8/8/8/8/8/8/8 w - - 0 1
+best	7k/8/8/8/8/8/8/K7 w - - 0 1	
+eval	rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+eval	P3k3/8/8/8/8/8/8/4K3 w - - 0 1
+play	4k3/8/8/8/8/8/8/p3K3 b - - 0 1	
+play	rnbqkbnr/ppp1pppp/8/3p4/8/8/PPPPPPPP/RNBQKBNR w KQkq d3 0 2	
+play	rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 0	
+best	rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+play	rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1

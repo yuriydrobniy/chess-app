@@ -1,0 +1,7 @@
+# Against the computer: the human's move ends the game, so undo takes back one half-move.
+click h5
+click f7
+state
+wait-computer
+button undo
+state

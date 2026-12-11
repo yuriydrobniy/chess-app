@@ -1,0 +1,21 @@
+# Promotion by drag and by click. Cancel by Escape and by a click outside the card.
+state
+drag b7 a8
+state
+# Other controls do nothing while the card is open.
+key cmd-z
+key cmd-f
+click-point 264 360
+state
+key escape
+state
+click b7
+click a8
+click-point 20 20
+state
+click b7
+click a8
+button knight
+state
+restart
+state

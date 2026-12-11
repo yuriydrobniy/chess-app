@@ -1,0 +1,24 @@
+# Against the computer as White.
+button start
+click e2
+click e4
+state
+click e7
+state
+wait-computer
+state
+# Undo takes back two half-moves.
+button undo
+state
+click d2
+click d4
+# Undo while the computer is thinking takes back one half-move.
+button undo
+state
+wait-computer
+state
+click g1
+click f3
+wait-computer
+restart
+state

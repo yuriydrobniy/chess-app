@@ -1,0 +1,90 @@
+state at line 5
+status: Computer is thinking…
+board: rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: e2 e4
+check: -
+moves: e4
+card: none
+buttons: undo=on flip=on new-game=on
+saved: computer white false e2e4
+
+state at line 7
+status: Computer is thinking…
+board: rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: e2 e4
+check: -
+moves: e4
+card: none
+buttons: undo=on flip=on new-game=on
+saved: computer white false e2e4
+
+state at line 9
+status: White to move
+board: rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: d7 d5
+check: -
+moves: e4 d5
+card: none
+buttons: undo=on flip=on new-game=on
+saved: computer white false e2e4 d7d5
+
+state at line 12
+status: White to move
+board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: -
+check: -
+moves: -
+card: none
+buttons: undo=off flip=on new-game=on
+saved: computer white false
+
+state at line 17
+status: White to move
+board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: -
+check: -
+moves: -
+card: none
+buttons: undo=off flip=on new-game=on
+saved: computer white false
+
+state at line 19
+status: White to move
+board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: -
+check: -
+moves: -
+card: none
+buttons: undo=off flip=on new-game=on
+saved: computer white false
+
+state at line 24
+status: White to move
+board: r1bqkbnr/pppppppp/2n5/8/8/5N2/PPPPPPPP/RNBQKB1R
+bottom: white
+selected: -
+legal: -
+last-move: b8 c6
+check: -
+moves: Nf3 Nc6
+card: none
+buttons: undo=on flip=on new-game=on
+saved: computer white false g1f3 b8c6

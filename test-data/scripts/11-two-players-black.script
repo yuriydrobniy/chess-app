@@ -1,0 +1,4 @@
+# In a two-player game the saved humanSide is ignored and written as white.
+state
+key cmd-f
+state

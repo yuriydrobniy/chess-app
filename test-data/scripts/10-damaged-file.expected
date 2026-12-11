@@ -1,0 +1,25 @@
+state at line 2
+status: White to move
+board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: -
+check: -
+moves: -
+card: new-game opponent=computer side=white cancel=off
+buttons: undo=off flip=off new-game=off
+saved: damaged
+
+state at line 4
+status: White to move
+board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: -
+check: -
+moves: -
+card: new-game opponent=computer side=white cancel=off
+buttons: undo=off flip=off new-game=off
+saved: damaged

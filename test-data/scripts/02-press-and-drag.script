@@ -1,0 +1,19 @@
+# A short movement is a click. A drag to an illegal square puts the piece back.
+button two-players
+button start
+drag-short e2
+state
+drag-short e2
+state
+drag e2 e5
+state
+click g1
+drag g1 g2
+state
+click g1
+drag-short b1
+state
+click a3
+state
+drag d2 d4
+state

@@ -1,0 +1,90 @@
+state at line 2
+status: White to move
+board: rn1qkbnr/1Pppppp1/7p/8/8/8/1PPPPPPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: h7 h6
+check: -
+moves: a4 b5 axb5 a6 bxa6 Bb7 axb7 h6
+card: none
+buttons: undo=on flip=on new-game=on
+saved: two-players white false a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 h7h6
+
+state at line 4
+status: White to move
+board: rn1qkbnr/1Pppppp1/7p/8/8/8/1PPPPPPP/RNBQKBNR
+bottom: white
+selected: b7
+legal: a8
+last-move: h7 h6
+check: -
+moves: a4 b5 axb5 a6 bxa6 Bb7 axb7 h6
+card: promotion
+buttons: undo=off flip=off new-game=off
+saved: two-players white false a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 h7h6
+
+state at line 9
+status: White to move
+board: rn1qkbnr/1Pppppp1/7p/8/8/8/1PPPPPPP/RNBQKBNR
+bottom: white
+selected: b7
+legal: a8
+last-move: h7 h6
+check: -
+moves: a4 b5 axb5 a6 bxa6 Bb7 axb7 h6
+card: promotion
+buttons: undo=off flip=off new-game=off
+saved: two-players white false a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 h7h6
+
+state at line 11
+status: White to move
+board: rn1qkbnr/1Pppppp1/7p/8/8/8/1PPPPPPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: h7 h6
+check: -
+moves: a4 b5 axb5 a6 bxa6 Bb7 axb7 h6
+card: none
+buttons: undo=on flip=on new-game=on
+saved: two-players white false a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 h7h6
+
+state at line 15
+status: White to move
+board: rn1qkbnr/1Pppppp1/7p/8/8/8/1PPPPPPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: h7 h6
+check: -
+moves: a4 b5 axb5 a6 bxa6 Bb7 axb7 h6
+card: none
+buttons: undo=on flip=on new-game=on
+saved: two-players white false a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 h7h6
+
+state at line 19
+status: Black to move
+board: Nn1qkbnr/2ppppp1/7p/8/8/8/1PPPPPPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: b7 a8
+check: -
+moves: a4 b5 axb5 a6 bxa6 Bb7 axb7 h6 bxa8=N
+card: none
+buttons: undo=on flip=on new-game=on
+saved: two-players white false a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 h7h6 b7a8n
+
+state at line 21
+status: Black to move
+board: Nn1qkbnr/2ppppp1/7p/8/8/8/1PPPPPPP/RNBQKBNR
+bottom: white
+selected: -
+legal: -
+last-move: b7 a8
+check: -
+moves: a4 b5 axb5 a6 bxa6 Bb7 axb7 h6 bxa8=N
+card: none
+buttons: undo=on flip=on new-game=on
+saved: two-players white false a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 h7h6 b7a8n

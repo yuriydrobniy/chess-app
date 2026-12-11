@@ -1,0 +1,15 @@
+# Against the computer as Black. The computer moves first.
+button black
+button start
+state
+wait-computer
+state
+click e7
+click e5
+state
+wait-computer
+state
+key cmd-z
+state
+key cmd-f
+state
