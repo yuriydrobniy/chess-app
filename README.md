@@ -92,8 +92,18 @@ The script replaces only `spec/` in the project folder. It does not change your 
 | `CHECKLIST.md` | Manual check for a person |
 | `VERSION`, `CHANGES.md` | The package version and the changes in each version |
 | `update-project.sh` | Copies the package into a project folder |
+| `LICENSE` | The license (see below) |
 | `maintainer/` | Tools to change the package: a reference model, a second engine for cross-checks, test generators. See `maintainer/README.md`. Not needed to build the app |
 
 ## Change the specification
 
 Every change to a rule also changes the reference model and the tests. Then the expected results are made again and checked against a second, independent engine. `maintainer/README.md` describes the tools. They need Node.js 18 or newer, and Python 3 for the cross-check.
+
+## License
+
+This package is under the [PolyForm Noncommercial License 1.0.0](LICENSE). The license also covers apps that you build from it.
+
+- **Noncommercial use is free.** You may read the package, build the app, change it and share it for personal, educational or other noncommercial purposes. Keep the `LICENSE` file with every copy.
+- **Commercial use needs a separate license.** This includes selling the package or an app built from it, and using it in a company. To get a commercial license, contact the author through [GitHub](https://github.com/yuriydrobniy).
+
+**Contributions:** before you send a change, agree that the author may use it under any license, also a commercial one. A change without this agreement cannot be accepted.

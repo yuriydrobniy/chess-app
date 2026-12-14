@@ -23,6 +23,7 @@ The structure must be a **reusable project architecture**, not a package for man
 - The architecture must be **reusable for other projects**: one repository per app, same structure in each (decided 2026-12-14).
 - **No separate template repository (app-kit).** The shared parts live in `kit/` inside each app repository. A new app starts with a copy of `kit/`. Make app-kit only when several apps are maintained and kit fixes are copied often (decided 2026-12-14).
 - **Tools may use libraries and any language.** Each tool states its own needs in its standard file (`package.json`, `requirements.txt`, ...). The spec stays language-neutral; nothing in it requires JS. The builder needs these tools only to change the spec, not to build the app. Scripts the builder runs (install, build, tests) use only tools that macOS includes.
+- **License: PolyForm Noncommercial 1.0.0** for the whole repository, also for apps built from it (decided 2026-12-14). The repository is public. The owner plans a store later and will sell commercial licenses (dual licensing). `LICENSE` starts with the `Required Notice:` line; keep that line and the official text unchanged. `update-project.sh` copies `LICENSE` into the builder's `spec/`. Accept outside contributions only if the contributor agrees to any license, also a commercial one. A change to a less strict license is possible later; a stricter one is not possible for copies already given.
 - Write plain, simple English in all shared files.
 
 ## Current state (package version 0.5)
