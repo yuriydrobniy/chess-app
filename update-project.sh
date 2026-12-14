@@ -1,5 +1,6 @@
 #!/bin/bash
 # Copies this package into <project-folder>/spec and replaces the old copy there.
+# maintainer/ and CLAUDE.md are for the package maintainer and are never copied.
 #   bash ~/path/to/package/update-project.sh ~/path/to/project
 # Nothing outside <project-folder>/spec is deleted. Package files from the old
 # layout (directly in the project folder) are moved to old-package-files-<time>/.
@@ -31,7 +32,7 @@ if [ -e "$DEST/spec" ] && [ ! -f "$DEST/spec/VERSION" ]; then
 fi
 rm -rf "$DEST/spec"
 mkdir "$DEST/spec"
-tar -C "$SRC" --exclude '.DS_Store' --exclude '.idea' --exclude '.git' -cf - . | tar -C "$DEST/spec" -xf -
+tar -C "$SRC" --exclude '.DS_Store' --exclude '.idea' --exclude '.git' --exclude '.claude' --exclude 'maintainer' --exclude 'CLAUDE.md' -cf - . | tar -C "$DEST/spec" -xf -
 chmod +x "$DEST/spec/"*.sh
 
 echo "Package in $DEST/spec: version $OLD -> $NEW"

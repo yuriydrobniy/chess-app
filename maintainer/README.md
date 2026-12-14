@@ -1,0 +1,20 @@
+# Maintainer tools
+
+Not part of the shared package. Needs Node.js 18 or newer; the cross-check needs Python 3.
+
+| Path | What it is |
+|---|---|
+| `regenerate.mjs` | Recomputes every `.expected` file in `test-data/` from its input. `--check` only reports differences |
+| `ref/a.mjs` | Reference chess rules and computer opponent (`engine-rules.md`) |
+| `ref/tool.mjs` | Reference `chess-tool`. Run: `node ref/tool.mjs < ../test-data/play.in` |
+| `ref/app.mjs` | Reference model of the app behaviour for script mode |
+| `ref/runscript.mjs` | Runs one script: `node ref/runscript.mjs <script> <empty-data-folder>` |
+| `crosscheck/` | Second, independent implementation in Python. `bash crosscheck/run.sh` |
+| `preview/mock.py`, `preview/shot.py` | Draw a layout preview from `design-values.json` (needs Python Playwright) |
+| `preview/cmp.py` | Python version of the picture comparison, for trying thresholds |
+| `preview/pieces.mjs` | Redraws `pieces/` (needs the npm package `sharp`) |
+| `history/` | One-time generators of the first test data, with their intermediate files. Their paths refer to the original workspace. Kept only to show where the test positions came from |
+
+## Checking that tests catch bugs
+
+Copy `ref/` to a temporary folder, change one rule there, and point `run-tests.sh` at it with stand-ins: `build/chess-tool` runs `node <copy>/tool.mjs`, and `LocalChess --script` runs `node <copy>/runscript.mjs`. Every deliberate bug should make at least one test fail. Bugs tried so far, all caught: no en passant, castling through an attacked square, repetition counted wrong, 50-move rule off by one, wrong knight value, wrong tie rule, search without game history, no promotions in the capture search, depth 2, undo always one half-move, drag threshold 3, click outside the promotion card ignored, New Game card keeps the selection, side option active for two players, Black not at the bottom, second press keeps the selection.

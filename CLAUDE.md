@@ -1,0 +1,94 @@
+# Chess spec package: maintainer notes
+
+This folder is a **specification package**. It is not an app. You are its **maintainer**: you change the spec, the test data and the tools. Another agent, the **builder**, gets a copy of this package as `spec/` in an empty project folder and builds the app from it.
+
+This file is for you only. Until 0.6, `update-project.sh` also leaves out `maintainer/`. From 0.6, the maintainer tools are shared (see "Planned for 0.6"); only this file stays private.
+
+## Goal
+
+The owner (Yuel, a React Native and frontend developer) wants to share **everything needed to build the app** (specs, logic, data, images, tests, tools), but never the app or its source code. The repository goes to GitLab. Anyone downloads it and gives it to an AI agent. Any AI agent on any Mac should build **almost the same app**: same rules, features, texts and computer moves; nearly the same look. The code inside may differ.
+
+The structure must be a **reusable project architecture**, not a package for many apps. One repository holds one app. For a new app (for example weather), the owner makes a new repository with the same structure and only that app's files. The structure includes normal maintenance: versions, updates, change lists, tests.
+
+## Decisions made with the owner
+
+- Native macOS app: Swift + SwiftUI, works offline, macOS 14 or newer.
+- **The app may use external libraries** only if the spec names each library and its exact version. A builder must not add a library on its own (decided 2026-12-14). Until 0.6, `SPEC.md` still says "no external packages".
+- Features: play the computer (one level) or two players on one Mac; click and drag; undo, flip, new game, move list, promotion, autosave. Nothing else.
+- Computer opponent: fixed, deterministic algorithm in `engine-rules.md`. The same position gives the same move on every Mac.
+- Fixed window 1000 × 720, no animations, no sounds. The owner accepted these choices.
+- Ready-made tests and scripts are part of the package. Agents write all app code.
+- **Agents must never control the screen, mouse or keyboard.** Script mode (`--script`) tests behaviour; the owner does `CHECKLIST.md` by hand. The owner prefers safe, limited access in general.
+- Updates must be one command: `bash <package>/update-project.sh <project-folder>`. `VERSION` and `CHANGES.md` tell the builder what changed. The builder writes `Spec version: X` as the first line of `DECISIONS.md`.
+- The architecture must be **reusable for other projects**: one repository per app, same structure in each (decided 2026-12-14).
+- **No separate template repository (app-kit).** The shared parts live in `kit/` inside each app repository. A new app starts with a copy of `kit/`. Make app-kit only when several apps are maintained and kit fixes are copied often (decided 2026-12-14).
+- **Tools may use libraries and any language.** Each tool states its own needs in its standard file (`package.json`, `requirements.txt`, ...). The spec stays language-neutral; nothing in it requires JS. The builder needs these tools only to change the spec, not to build the app. Scripts the builder runs (install, build, tests) use only tools that macOS includes.
+- Write plain, simple English in all shared files.
+
+## Current state (package version 0.5)
+
+| Part | State |
+|---|---|
+| `SPEC.md`, `engine-rules.md`, `design-values.json` | Ready. All 25 decisions of the first build are rules now |
+| `pieces/` | Ready, original images |
+| `test-data/` | 231 chess-tool tests and 12 behaviour scripts, all checked with the reference model |
+| `build.sh`, `run-tests.sh`, `make-pictures.sh`, `update-project.sh` | Tested on Linux with stand-ins for Apple tools only |
+| `tools/compare-images.swift` | Never compiled yet |
+| `design/` | **Missing.** Reference pictures come from the first accepted build |
+
+A reference build exists in a separate folder of the owner's (ask for its path). Claude Code built it from version 0.2, and all chess tests passed then. It is not known whether 0.3, 0.4 and 0.5 have been applied. 0.5 also changed the layout (package in `spec/`), so the first `update-project.sh` run moves old package files into `old-package-files-<time>/`.
+
+## Next steps
+
+1. Update the reference build to 0.5 with `update-project.sh` and the prompt it prints. The builder runs without computer use.
+2. When `bash spec/run-tests.sh --no-pictures` passes: the owner does `CHECKLIST.md`, runs `bash spec/make-pictures.sh`, approves the pictures, and they are copied here as `design/`.
+3. Version 0.6, restructure, as described below. The owner agreed to the plan on 2026-12-14.
+4. Build from an empty folder and compare with the reference build. This is the real test of the goal.
+
+## Planned for 0.6
+
+1. **Fixed internal structure in the spec**, general for any app: `Core` (domain logic, no UI), `AppCore` (all app state; one function *state + event → new state + effects*), `Effects` and adapters (storage, computer opponent; for other apps network, clock, location), `UI` (draws state, turns input into events, no logic), `Tools` (`chess-tool`, `--snapshot`, `--script`).
+2. **Rule IDs** such as `R-UNDO-2`. Every test script lists the rules it checks. `CHANGES.md` lists changed IDs.
+3. **More data files:** `texts.json` (all visible texts) and `engine.json` (piece values, bonuses, depth).
+4. **git** with a tag per version, stored on GitLab. The install script gives the builder the exact diff since its version (read from the first line of `DECISIONS.md`), for example `spec/changes/0.5-to-0.6.diff`.
+5. **Repository layout:** `app/` holds what to build (chess only). `kit/` holds how to build (the same in every app repository). `tools/` holds the maintainer tools, now shared.
+
+   ```
+   chess-app/
+     README.md           for people: what this is, one command to start
+     BUILDER.md          for the AI builder: start prompt and rules
+     VERSION, CHANGES.md
+     app/                SPEC.md (rule IDs), texts.json, design-values.json,
+                         engine.json, engine-rules.md, assets/pieces/, design/, tests/
+     kit/                KIT_VERSION, method/ (architecture, update rules),
+                         platform/macos-swift/ (build, tests, pictures), install.sh
+     tools/              reference model, cross-check, generators, previews;
+                         each with its own README and dependency file
+   ```
+
+6. **Builder flow:** clone the repository (or download a GitLab release ZIP), run `bash chess-app/kit/install.sh <project-folder>`, give the printed prompt to the AI. Update: `git pull`, then the same command. `install.sh` replaces `update-project.sh`. It copies `app/` and `kit/` into `<project>/spec/`; `tools/` stays in the repository.
+7. **Two kinds of builds:** the reference build is updated in place; each release is also built from an empty folder.
+
+Dropped from the earlier plan: the weather app skeleton inside this repository, and a separate app-kit repository. The weather app will be its own repository later, started from a copy of `kit/`. That is the real test that the kit is general.
+
+8. **Allowed libraries:** `SPEC.md` gets a rule section that lists the allowed app libraries with exact versions (empty for chess now), and says that a builder must not add others. `kit/method/` explains how to add a library to an app spec.
+
+## How to change the package
+
+Follow this order for every behaviour or rule change:
+
+1. Change the rule in `SPEC.md` (or `engine-rules.md`, `design-values.json`).
+2. Change the reference model in `maintainer/ref/` the same way.
+3. Add or change tests: inputs in `test-data/*.in`, scripts in `test-data/scripts/`.
+4. `node maintainer/regenerate.mjs`, then read every changed expected file and make sure the change is what the rule says.
+5. For chess results, also run `bash maintainer/crosscheck/run.sh` (second, independent implementation; `best` takes minutes).
+6. Raise `VERSION` and add an entry to `CHANGES.md`.
+
+Check a test really catches its bug: break the reference model on purpose (see `maintainer/README.md`) and confirm `run-tests.sh` fails.
+
+## Lessons so far
+
+- Two independent engine implementations caught real mistakes, including two wrong repetition examples. Keep cross-checking.
+- Every builder decision in `DECISIONS.md` is a gap in the spec. Turn it into a rule.
+- The picture test (8 × 8 pixel cells, tolerance 24, at most 12 different cells) misses very small differences such as one wrong letter. The scripts cover text.
+- Scripts use only tools that macOS includes. `update-project.sh` uses `tar`, not `rsync`.
