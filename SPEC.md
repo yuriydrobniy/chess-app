@@ -1,8 +1,6 @@
 # Local Chess for macOS: specification
 
-Version 0.5.1 (draft), 14 December 2026.
-
-> **Draft.** Only the reference pictures in `design/` are missing. They are taken from the first accepted build. Until they exist, use `bash spec/run-tests.sh --no-pictures`.
+Version 0.5.2, 16 December 2026.
 
 **You are the coding agent. Build the complete app from this package. You write all the app's source code.**
 
@@ -29,8 +27,8 @@ Paths in this specification are relative to `spec/`, unless they belong to your 
 | `pieces/` | 12 piece images, 240 × 240 pixels, transparent | ready for review |
 | `test-data/` | Inputs and expected results for the tests | ready |
 | `build.sh` | Builds `build/Local Chess.app` in the project folder | ready |
-| `run-tests.sh`, `tools/` | Check the built app | ready; picture test not yet run on a Mac |
-| `design/` | Reference pictures of each screen state | missing |
+| `run-tests.sh`, `tools/` | Check the built app | ready |
+| `design/` | Reference pictures of each screen state | ready |
 | `CHECKLIST.md` | Short manual check for a person, not for you | ready |
 | `VERSION`, `CHANGES.md` | Package version and what changed in each version | ready |
 | `update-project.sh`, `make-pictures.sh` | For the person who manages the package, not for you | ready |
@@ -105,7 +103,7 @@ Take all positions, sizes and colours from `design-values.json`. Colours are sRG
 ### Side panel
 
 - **Status:** one text from section 7, vertically centred. It may use two lines.
-- **Move list:** one row per full move, with the number (`1.`), White's move and Black's move. Text is vertically centred in its row. The first row is at the top of the list. It always scrolls to the newest move. Scroll bars are hidden.
+- **Move list:** one row per full move, with the number (`1.`), White's move and Black's move. Text is vertically centred in its row. The first row is at the top of the list. It always scrolls to the newest move. Scroll bars are hidden. When the rows do not fit, the newest row is completely visible at the bottom of the list, and the row at the top can be partly cut (see `design/09-long-draw.png`).
 - **Buttons:** `Undo`, `Flip`, `New Game`.
 
 ### New Game card

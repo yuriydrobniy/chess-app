@@ -2,6 +2,13 @@
 
 The newest version is first. When the package is updated, the agent applies every change after the version it last built.
 
+## 0.5.2
+
+The package is complete. The app's behaviour does not change.
+
+- New: `design/` with the 9 reference pictures. Run the full tests now: `bash spec/run-tests.sh`, without `--no-pictures`.
+- Move list (section 5, side panel): when the rows do not fit, the newest row is completely visible at the bottom, and the row at the top can be partly cut. `design/09-long-draw.png` shows it.
+
 ## 0.5.1
 
 No change to the app's behaviour or rules. Only the tests changed.

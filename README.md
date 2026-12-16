@@ -4,7 +4,7 @@ This repository does not contain an app. It contains everything an AI coding age
 
 Give this package to any AI coding agent on any Mac. The agent writes all the source code. Every build gives almost the same app: the same rules, features, texts and computer moves, and nearly the same look. The code inside can be different.
 
-**Version 0.5.1 (draft).** The reference pictures (`design/`) are missing. They will come from the first accepted build. Until then, the picture test cannot run.
+**Version 0.5.2.** The first complete version: the specification, the reference pictures and all tests.
 
 ## The app
 
@@ -45,7 +45,7 @@ The computer opponent uses a fixed algorithm (`engine-rules.md`). The same posit
    Read spec/SPEC.md and build the app exactly as specified.
    ```
 
-The agent builds the app with `bash spec/build.sh`. It checks the app with `bash spec/run-tests.sh --no-pictures`. The app is `build/Local Chess.app` in the project folder.
+The agent builds the app with `bash spec/build.sh`. It checks the app with `bash spec/run-tests.sh`. The app is `build/Local Chess.app` in the project folder.
 
 The agent writes its own choices in `DECISIONS.md`. The first line of that file is the spec version that the agent built for.
 
@@ -88,6 +88,7 @@ The script replaces only `spec/` in the project folder. It does not change your 
 | `test-data/` | Inputs and expected results for the tests, and 12 behaviour scripts |
 | `build.sh` | Builds the app |
 | `run-tests.sh`, `tools/` | Check the built app |
+| `design/` | Reference pictures of the 9 screen states |
 | `make-pictures.sh` | Makes the reference pictures from an accepted build |
 | `CHECKLIST.md` | Manual check for a person |
 | `VERSION`, `CHANGES.md` | The package version and the changes in each version |

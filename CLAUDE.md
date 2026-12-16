@@ -26,26 +26,25 @@ The structure must be a **reusable project architecture**, not a package for man
 - **License: PolyForm Noncommercial 1.0.0** for the whole repository, also for apps built from it (decided 2026-12-14). The repository is public. The owner plans a store later and will sell commercial licenses (dual licensing). `LICENSE` starts with the `Required Notice:` line; keep that line and the official text unchanged. `update-project.sh` copies `LICENSE` into the builder's `spec/`. Accept outside contributions only if the contributor agrees to any license, also a commercial one. A change to a less strict license is possible later; a stricter one is not possible for copies already given.
 - Write plain, simple English in all shared files.
 
-## Current state (package version 0.5.1)
+## Current state (package version 0.5.2, complete)
 
 | Part | State |
 |---|---|
 | `SPEC.md`, `engine-rules.md`, `design-values.json` | Ready. All 25 decisions of the first build are rules now |
 | `pieces/` | Ready, original images |
 | `test-data/` | 231 chess-tool tests and 12 behaviour scripts, all checked with the reference model |
-| `build.sh`, `run-tests.sh --no-pictures`, `update-project.sh` | Work on a real Mac (2026-12-14) |
-| `make-pictures.sh` | Not yet run on a Mac |
-| `tools/compare-images.swift` | Never compiled yet |
-| `design/` | **Missing.** Reference pictures come from the first accepted build |
+| `design/` | Ready. 9 pictures from the reference build, approved by the owner on 2026-12-16 |
+| All scripts and `tools/compare-images.swift` | Work on a real Mac (2026-12-16). The picture test finds real differences (more than 2000 cells between two different pictures) |
 
-**Reference build:** `/Users/ded/Work/1sandbox/chess-app-reference`. No git, by the owner's choice. Backup of the 0.2 state: `/Users/ded/Work/1sandbox/chess-app-reference-0.2-backup.tar.gz`. On 2026-12-14 a builder session updated it from 0.2 to 0.5, and it now has package 0.5.1; build and all tests except pictures pass. `DECISIONS.md` still says `Spec version: 0.5` and lists 12 new builder decisions (input, script mode, snapshot); turn them into rules. The old 0.2 package files are in `old-package-files-20261214-141203/` there; the owner can delete them.
+**Reference build:** `/Users/ded/Work/1sandbox/chess-app-reference`. No git, by the owner's choice. Backup of the 0.2 state: `/Users/ded/Work/1sandbox/chess-app-reference-0.2-backup.tar.gz`. A builder session updated it from 0.2 to 0.5 on 2026-12-14. It now has package 0.5.2, and all tests pass, pictures included. The owner did `CHECKLIST.md` on 2026-12-16: all OK. `DECISIONS.md` still says `Spec version: 0.5` and lists 12 new builder decisions (input, script mode, snapshot). The old 0.2 package files are in `old-package-files-20261214-141203/` there; the owner can delete them.
+
+The owner's saved game from 2026-12-09 was renamed to `~/Library/Application Support/LocalChess/game.json.before-check` for the manual check. Ask the owner whether to give it back its name.
 
 ## Next steps
 
 1. Turn the 12 builder decisions in the reference build's `DECISIONS.md` into rules (next version).
-2. The owner does `CHECKLIST.md` with the reference build. Then run `bash spec/make-pictures.sh` there, the owner approves the pictures, and they are copied here as `design/`. Then run the full `run-tests.sh` once, which compiles `compare-images.swift` for the first time.
-3. Version 0.6, restructure, as described below. The owner agreed to the plan on 2026-12-14.
-4. Build from an empty folder and compare with the reference build. This is the real test of the goal.
+2. Version 0.6, restructure, as described below. The owner agreed to the plan on 2026-12-14.
+3. Build from an empty folder and compare with the reference build. This is the real test of the goal.
 
 ## Planned for 0.6
 
