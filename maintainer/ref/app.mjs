@@ -61,5 +61,5 @@ export function runScript(text,dir){const a=new App(dir),out=[];text.split('\n')
  else if(c==='drag-short'){const p=a.center(x[0]),q=[p[0]+3,p[1]];a.down(p);a.move(q);a.up(q)}
  else if(c==='click-point'){const p=[+x[0],+x[1]];a.down(p);a.up(p)}
  else if(c==='button')a.button(x[0]);else if(c==='key')a.key(x[0]);else if(c==='wait-computer')a.wait();else if(c==='restart')a.launch();
- else if(c==='state')out.push(`state at line ${i+1}`,...a.state(),'');else throw Error('line '+(i+1))});return out.join('\n')+(out.length?'':'')}
+ else if(c==='state')out.push(`state at line ${i+1}`,...a.state(),'');else throw Error('line '+(i+1))});return out.map(l=>l+'\n').join('')}
 if(process.argv[1].endsWith('app.mjs')){const d=fs.mkdtempSync(path.join(os.tmpdir(),'lc-'));if(process.argv[3])fs.copyFileSync(process.argv[3],d+'/game.json');process.stdout.write(runScript(fs.readFileSync(process.argv[2],'utf8'),d))}

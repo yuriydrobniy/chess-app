@@ -4,7 +4,7 @@ This repository does not contain an app. It contains everything an AI coding age
 
 Give this package to any AI coding agent on any Mac. The agent writes all the source code. Every build gives almost the same app: the same rules, features, texts and computer moves, and nearly the same look. The code inside can be different.
 
-**Version 0.5 (draft).** The reference pictures (`design/`) are missing. They will come from the first accepted build. Until then, the picture test cannot run.
+**Version 0.5.1 (draft).** The reference pictures (`design/`) are missing. They will come from the first accepted build. Until then, the picture test cannot run.
 
 ## The app
 

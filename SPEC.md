@@ -1,6 +1,6 @@
 # Local Chess for macOS: specification
 
-Version 0.5 (draft), 9 December 2026.
+Version 0.5.1 (draft), 14 December 2026.
 
 > **Draft.** Only the reference pictures in `design/` are missing. They are taken from the first accepted build. Until they exist, use `bash spec/run-tests.sh --no-pictures`.
 

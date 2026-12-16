@@ -26,23 +26,24 @@ The structure must be a **reusable project architecture**, not a package for man
 - **License: PolyForm Noncommercial 1.0.0** for the whole repository, also for apps built from it (decided 2026-12-14). The repository is public. The owner plans a store later and will sell commercial licenses (dual licensing). `LICENSE` starts with the `Required Notice:` line; keep that line and the official text unchanged. `update-project.sh` copies `LICENSE` into the builder's `spec/`. Accept outside contributions only if the contributor agrees to any license, also a commercial one. A change to a less strict license is possible later; a stricter one is not possible for copies already given.
 - Write plain, simple English in all shared files.
 
-## Current state (package version 0.5)
+## Current state (package version 0.5.1)
 
 | Part | State |
 |---|---|
 | `SPEC.md`, `engine-rules.md`, `design-values.json` | Ready. All 25 decisions of the first build are rules now |
 | `pieces/` | Ready, original images |
 | `test-data/` | 231 chess-tool tests and 12 behaviour scripts, all checked with the reference model |
-| `build.sh`, `run-tests.sh`, `make-pictures.sh`, `update-project.sh` | Tested on Linux with stand-ins for Apple tools only |
+| `build.sh`, `run-tests.sh --no-pictures`, `update-project.sh` | Work on a real Mac (2026-12-14) |
+| `make-pictures.sh` | Not yet run on a Mac |
 | `tools/compare-images.swift` | Never compiled yet |
 | `design/` | **Missing.** Reference pictures come from the first accepted build |
 
-A reference build exists in a separate folder of the owner's (ask for its path). Claude Code built it from version 0.2, and all chess tests passed then. It is not known whether 0.3, 0.4 and 0.5 have been applied. 0.5 also changed the layout (package in `spec/`), so the first `update-project.sh` run moves old package files into `old-package-files-<time>/`.
+**Reference build:** `/Users/ded/Work/1sandbox/chess-app-reference`. No git, by the owner's choice. Backup of the 0.2 state: `/Users/ded/Work/1sandbox/chess-app-reference-0.2-backup.tar.gz`. On 2026-12-14 a builder session updated it from 0.2 to 0.5, and it now has package 0.5.1; build and all tests except pictures pass. `DECISIONS.md` still says `Spec version: 0.5` and lists 12 new builder decisions (input, script mode, snapshot); turn them into rules. The old 0.2 package files are in `old-package-files-20261214-141203/` there; the owner can delete them.
 
 ## Next steps
 
-1. Update the reference build to 0.5 with `update-project.sh` and the prompt it prints. The builder runs without computer use.
-2. When `bash spec/run-tests.sh --no-pictures` passes: the owner does `CHECKLIST.md`, runs `bash spec/make-pictures.sh`, approves the pictures, and they are copied here as `design/`.
+1. Turn the 12 builder decisions in the reference build's `DECISIONS.md` into rules (next version).
+2. The owner does `CHECKLIST.md` with the reference build. Then run `bash spec/make-pictures.sh` there, the owner approves the pictures, and they are copied here as `design/`. Then run the full `run-tests.sh` once, which compiles `compare-images.swift` for the first time.
 3. Version 0.6, restructure, as described below. The owner agreed to the plan on 2026-12-14.
 4. Build from an empty folder and compare with the reference build. This is the real test of the goal.
 
@@ -92,4 +93,6 @@ Check a test really catches its bug: break the reference model on purpose (see `
 - Two independent engine implementations caught real mistakes, including two wrong repetition examples. Keep cross-checking.
 - Every builder decision in `DECISIONS.md` is a gap in the spec. Turn it into a rule.
 - The picture test (8 × 8 pixel cells, tolerance 24, at most 12 different cells) misses very small differences such as one wrong letter. The scripts cover text.
-- Scripts use only tools that macOS includes. `update-project.sh` uses `tar`, not `rsync`.
+- Scripts use only tools that macOS includes. `update-project.sh` uses `tar`, not `rsync`. For a time limit use `perl -e 'alarm shift; exec @ARGV' N cmd` (exit code 142), because macOS has no `timeout`.
+- A test checked only against the reference model cannot find a format mistake in the model. The first real build found that the model left out the empty line after the last `state` (fixed in 0.5.1). Read expected files against the exact words of `SPEC.md`, not only against the model.
+- A builder that stops and reports a conflict inside `spec/` is right. Check the report against the package before you blame the build.

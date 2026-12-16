@@ -75,3 +75,4 @@ moves: Nc3
 card: none
 buttons: undo=off flip=on new-game=on
 saved: computer black false b1c3
+

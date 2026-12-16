@@ -62,3 +62,4 @@ moves: -
 card: none
 buttons: undo=off flip=on new-game=on
 saved: computer black true
+

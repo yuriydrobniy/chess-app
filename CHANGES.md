@@ -2,6 +2,14 @@
 
 The newest version is first. When the package is updated, the agent applies every change after the version it last built.
 
+## 0.5.1
+
+No change to the app's behaviour or rules. Only the tests changed.
+
+- The 12 files `test-data/scripts/*.expected` now end with the empty line after the last `state`, as `SPEC.md` section 8 says. Before, that last empty line was missing. If your app follows section 8, it needs no change.
+- `run-tests.sh` stops each `--script` call after 60 seconds and each `--snapshot` call after 30 seconds, and reports it. An app that opens a window in these modes no longer makes the tests wait forever.
+- `make-pictures.sh` makes all pictures it can, names each picture that failed, and has the same time limit.
+
 ## 0.5
 
 - The package lives in a folder named `spec` inside the project folder. Your code stays in the project folder. Run `bash spec/build.sh` and `bash spec/run-tests.sh`.

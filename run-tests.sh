@@ -17,6 +17,14 @@ esac
 TOOL="build/chess-tool"
 APP="build/Local Chess.app/Contents/MacOS/LocalChess"
 OUT="test-output"
+
+# Runs a command with a time limit in seconds. macOS has no timeout command, so
+# perl sets an alarm and then becomes the command. Exit code 142 means: time is over.
+# This stops an app that opens a window in script or snapshot mode.
+SCRIPT_LIMIT=60
+PICTURE_LIMIT=30
+limit() { perl -e 'alarm shift; exec @ARGV or exit 127' "$@"; }
+timed_out() { [ "$1" -eq 142 ] && echo " (stopped after $2 seconds: does the app open a window?)"; }
 FAILED=0
 
 [ -x "$TOOL" ] || { echo "Run bash spec/build.sh first" >&2; exit 2; }
@@ -66,13 +74,13 @@ for SCRIPT in spec/test-data/scripts/*.script; do
   NAME="$(basename "$SCRIPT" .script)"
   DATA="$(mktemp -d)"
   [ -f "spec/test-data/scripts/$NAME.json" ] && cp "spec/test-data/scripts/$NAME.json" "$DATA/game.json"
-  "$APP" --script "$SCRIPT" "$DATA" > "$OUT/$NAME.actual" 2> "$OUT/$NAME.stderr" < /dev/null
+  limit "$SCRIPT_LIMIT" "$APP" --script "$SCRIPT" "$DATA" > "$OUT/$NAME.actual" 2> "$OUT/$NAME.stderr" < /dev/null
   CODE=$?
   rm -rf "$DATA"
   SCRIPTS=$((SCRIPTS + 1))
   if [ "$CODE" -ne 0 ] || ! cmp -s "spec/test-data/scripts/$NAME.expected" "$OUT/$NAME.actual"; then
     SCRIPT_FAILED=1
-    echo "FAIL  script $NAME (exit code $CODE). First difference:"
+    echo "FAIL  script $NAME (exit code $CODE$(timed_out "$CODE" "$SCRIPT_LIMIT")). First difference:"
     diff "spec/test-data/scripts/$NAME.expected" "$OUT/$NAME.actual" | head -8 | sed 's/^/  /'
   fi
 done
@@ -96,11 +104,13 @@ if [ "$PICTURES" = "yes" ]; then
       [ -n "$NAME" ] || continue
       ACTUAL="$OUT/$NAME.png"
       rm -f "$ACTUAL"
+      CODE=0
+      [ -f "spec/design/$NAME.png" ] && { limit "$PICTURE_LIMIT" "$APP" --snapshot "spec/test-data/pictures/$GAME.json" "$STATE" "$ACTUAL" < /dev/null; CODE=$?; }
       if [ ! -f "spec/design/$NAME.png" ]; then
         echo "FAIL  picture $NAME: spec/design/$NAME.png is missing"
         FAILED=1
-      elif ! "$APP" --snapshot "spec/test-data/pictures/$GAME.json" "$STATE" "$ACTUAL" < /dev/null; then
-        echo "FAIL  picture $NAME: the app could not draw it"
+      elif [ "$CODE" -ne 0 ]; then
+        echo "FAIL  picture $NAME: the app could not draw it (exit code $CODE$(timed_out "$CODE" "$PICTURE_LIMIT"))"
         FAILED=1
       elif RESULT=$("$COMPARE" "spec/design/$NAME.png" "$ACTUAL" 2>&1 < /dev/null); then
         echo "PASS  picture $NAME ($RESULT)"
