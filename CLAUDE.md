@@ -26,7 +26,7 @@ The structure must be a **reusable project architecture**, not a package for man
 - **License: PolyForm Noncommercial 1.0.0** for the whole repository, also for apps built from it (decided 2026-12-14). The repository is public. The owner plans a store later and will sell commercial licenses (dual licensing). `LICENSE` starts with the `Required Notice:` line; keep that line and the official text unchanged. `kit/install.sh` copies `LICENSE` into the builder's `spec/`. Accept outside contributions only if the contributor agrees to any license, also a commercial one. A change to a less strict license is possible later; a stricter one is not possible for copies already given.
 - Write plain, simple English in all shared files.
 
-## Current state (last release 0.5.3; 0.6 in progress)
+## Current state (package version 0.6, tagged locally, not published)
 
 | Part | State |
 |---|---|

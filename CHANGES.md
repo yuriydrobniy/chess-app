@@ -2,7 +2,7 @@
 
 The newest version is first. When the package is updated, the agent applies every change after the version it last built.
 
-## 0.6 (in progress)
+## 0.6
 
 New package layout. The app's behaviour does not change. Your code needs no change; only the commands and the paths in `spec/` change.
 
