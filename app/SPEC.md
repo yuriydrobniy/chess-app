@@ -202,7 +202,7 @@ The app has the five parts of `spec/kit/method/architecture.md`. Follow that fil
 | Part | Target | Type | Content |
 |---|---|---|---|
 | Core | `ChessCore` | library | Rules, notation and computer opponent. Imports only Foundation |
-| AppCore | `ChessAppCore` | library | All app state and the update function: selection, press and drag, cards, undo, flip, new game, status text, enabled controls, the control or square at a window point. Imports only Foundation and `ChessCore` |
+| AppCore | `ChessAppCore` | library | All app state and the update function: selection, press and drag, cards, undo, flip, new game, status text, enabled controls, the control or square at a window point. Imports only Foundation, CoreGraphics and `ChessCore` |
 | Effects | in `LocalChess` | | Reading and writing `game.json`, reading `design-values.json` and the pieces, the computer calculation in the background with the 500 millisecond minimum |
 | UI | in `LocalChess` | | SwiftUI views, menus, keyboard, accessibility |
 | Tools | `chess-tool`, and `--snapshot` and `--script` in `LocalChess` | executable | Text tool for the tests, and the two test modes |

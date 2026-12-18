@@ -27,7 +27,7 @@ Dependencies go in one direction only: Core ← AppCore ← Effects and UI ← t
 ## 3. Test modes use the same code
 
 - **Script mode** sends each script command as an event to the same update function. Its own runner does the effects at once and in order, so a script always gives the same result. Effects that depend on time (for example a minimum wait) are skipped. Background work is held until a script command asks for it.
-- **Snapshot mode** makes a state with AppCore and draws it with the same UI views as the window.
+- **Snapshot mode** makes a state with AppCore and draws it with the same UI views as the window. Some states in pictures cannot be reached with events (for example a selected empty square). For these, AppCore can have functions that set the state directly. Only snapshot mode uses them. Snapshot mode does no effects.
 - A text tool calls Core directly.
 
 ## 4. How the kit checks it
@@ -36,7 +36,7 @@ Dependencies go in one direction only: Core ← AppCore ← Effects and UI ← t
 
 - a named target does not exist;
 - a file in Core imports anything other than `Foundation`;
-- a file in AppCore imports anything other than `Foundation` and the Core target;
+- a file in AppCore imports anything other than `Foundation`, `CoreGraphics` and the Core target. AppCore needs `CoreGraphics` for the geometry of points and rectangles in hit tests (`contains`, `minX`, `offsetBy`); `Foundation` alone gives only the type names;
 - a file in Core or AppCore uses files, user defaults, the clock, threads, timers, random numbers or the process environment (`FileManager`, `UserDefaults`, `Date()`, `DispatchQueue`, `Thread`, `Task`, `Timer`, `.random(`, `SystemRandomNumberGenerator`, `arc4random`, `ProcessInfo`, `NSApplication`).
 
 The check reads only the source text. It does not prove that the code is pure. It finds the common mistakes early, and the rules above still apply.

@@ -55,7 +55,8 @@ check_part() {
 CORE="$(app_value structure.core 2>/dev/null)" || fail "spec/app/app.json has no structure.core"
 APPCORE="$(app_value structure.appCore 2>/dev/null)" || fail "spec/app/app.json has no structure.appCore"
 check_part "$CORE" Foundation
-check_part "$APPCORE" Foundation "$CORE"
+# CoreGraphics gives the geometry of CGRect and CGPoint (contains, minX, offsetBy) for hit tests.
+check_part "$APPCORE" Foundation CoreGraphics "$CORE"
 
 swift build -c release
 BIN="$(swift build -c release --show-bin-path)"
