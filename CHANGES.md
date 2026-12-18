@@ -12,6 +12,7 @@ New package layout. The app's behaviour does not change. Your code needs no chan
 - Paths: `pieces/` is now `app/assets/pieces/`. `test-data/*.in` and `*.expected` are now `app/tests/chess-tool/`. `test-data/scripts/` and `test-data/pictures/` are now `app/tests/scripts/` and `app/tests/pictures/`. In the app bundle, the folder is still `Contents/Resources/pieces/`.
 - New: `app/app.json`, with the app name, targets and resources for the kit scripts.
 - After an update, `spec/changes/<old>-to-<new>.diff` can show every changed line.
+- Libraries: `app.json` has a list `libraries` with exact versions (`SPEC.md` section 8, Libraries). For this app the list is empty, so nothing changes for you. `spec/kit/build.sh` stops if `Package.swift` uses a package that is not in the list.
 - `kit/install.sh` replaces `update-project.sh`. It does not update projects from before 0.5.
 - **Code change needed:** the app has a fixed structure now: Core, AppCore, Effects, UI and Tools (`spec/kit/method/architecture.md`, and `SPEC.md` section 8, Structure). Move all app state and its logic into a new library target `ChessAppCore`, with one update function: state + event → new state + effects. `ChessAppCore` imports only Foundation, CoreGraphics and `ChessCore`. Saving and the computer calculation become effects. Script mode sends its commands as events to the same function. `spec/kit/build.sh` stops if `ChessCore` or `ChessAppCore` imports other modules or uses files, the clock, threads or random numbers.
 

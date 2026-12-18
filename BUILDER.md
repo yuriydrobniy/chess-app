@@ -35,12 +35,13 @@ project/
 
 1. Do not change anything in `spec/`.
 2. Do not add features, texts or settings that are not in the specification.
-3. Do not ask about things the package already decides. If something is missing, choose the simplest solution and write it in `DECISIONS.md`.
-4. The first line of `DECISIONS.md` is `Spec version: X`, the content of `spec/VERSION` you built for.
-5. If something in the package is wrong or impossible, stop and report it. Do not work around it.
-6. Give the app the structure in `spec/kit/method/architecture.md`. `spec/app/SPEC.md` names the targets. `spec/kit/build.sh` checks a part of it.
-7. Do not control the screen, the mouse or the keyboard, and do not use computer use or Accessibility to operate apps. The tests in `spec/kit/run-tests.sh` replace this. A person does the final manual check.
-8. You are finished only when every point in section 4 is true.
+3. Use no library that `spec/app/app.json` does not list under `libraries`. Use the exact version from that list. `spec/kit/build.sh` checks it.
+4. Do not ask about things the package already decides. If something is missing, choose the simplest solution and write it in `DECISIONS.md`.
+5. The first line of `DECISIONS.md` is `Spec version: X`, the content of `spec/VERSION` you built for.
+6. If something in the package is wrong or impossible, stop and report it. Do not work around it.
+7. Give the app the structure in `spec/kit/method/architecture.md`. `spec/app/SPEC.md` names the targets. `spec/kit/build.sh` checks a part of it.
+8. Do not control the screen, the mouse or the keyboard, and do not use computer use or Accessibility to operate apps. The tests in `spec/kit/run-tests.sh` replace this. A person does the final manual check.
+9. You are finished only when every point in section 4 is true.
 
 ## 3. Updates
 

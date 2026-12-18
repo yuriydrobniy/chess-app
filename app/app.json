@@ -8,5 +8,6 @@
   "resources": ["design-values.json", "assets/pieces"],
   "tools": ["chess-tool"],
   "structure": { "core": "ChessCore", "appCore": "ChessAppCore" },
+  "libraries": [],
   "dataFile": "game.json"
 }

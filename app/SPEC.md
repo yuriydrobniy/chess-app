@@ -23,7 +23,7 @@ If two files disagree, this order decides: `SPEC.md`, `engine-rules.md`, `design
 
 The general rules are in `spec/BUILDER.md`. In addition:
 
-1. Use only Swift and the frameworks included in macOS. No external packages, no downloaded code, no web view.
+1. Use only Swift, the frameworks included in macOS, and the libraries in section 8, Libraries. No other packages, no downloaded code, no web view.
 2. Do not add features, texts, animations, sounds or settings that are not in this specification.
 
 ## 3. What the app does
@@ -224,6 +224,10 @@ The events and effects of `ChessAppCore` are at least these. You choose their na
 `spec/kit/build.sh` creates `build/Local Chess.app` and copies `design-values.json` and the folder `pieces/` (from `assets/pieces/`) into its `Contents/Resources` folder. The app reads both from there when it starts. **Do not copy the design values into the code.** If a file is missing, the app prints the file name to standard error and exits with code 1.
 
 The bundle identifier is `local.chess.app`. Piece images are named `wK.png`, `wQ.png`, `wR.png`, `wB.png`, `wN.png`, `wP.png` and the same with `b`.
+
+### Libraries
+
+The allowed libraries are listed in `app.json` under `libraries`, each with its exact version. For this app the list is empty: use no library. `spec/kit/build.sh` stops if `Package.swift` uses a package that is not in the list.
 
 ### chess-tool
 

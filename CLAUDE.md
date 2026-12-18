@@ -13,7 +13,7 @@ The structure must be a **reusable project architecture**, not a package for man
 ## Decisions made with the owner
 
 - Native macOS app: Swift + SwiftUI, works offline, macOS 14 or newer.
-- **The app may use external libraries** only if the spec names each library and its exact version. A builder must not add a library on its own (decided 2026-12-14). Until 0.6, `SPEC.md` still says "no external packages".
+- **The app may use external libraries** only if the spec names each library and its exact version. A builder must not add a library on its own (decided 2026-12-14). From 0.6, the list is `app.json` `libraries`; it is empty for chess.
 - Features: play the computer (one level) or two players on one Mac; click and drag; undo, flip, new game, move list, promotion, autosave. Nothing else.
 - Computer opponent: fixed, deterministic algorithm in `engine-rules.md`. The same position gives the same move on every Mac.
 - Fixed window 1000 × 720, no animations, no sounds. The owner accepted these choices.
@@ -54,7 +54,9 @@ Done (2026-12-18):
 - Checked: a copy of the reference build code with the new `spec/` passes all tests, pictures included. A broken expected file still fails.
 - Item 1 (structure), **required and checked** (owner's choice, 2026-12-18, although the lesson says "leave the inside free"): `kit/method/architecture.md` gives the general rules. `SPEC.md` section 8, Structure, maps them to chess: new library target `ChessAppCore` with one update function. `app.json` has `structure.core` and `structure.appCore`. The macOS `build.sh` checks their imports and a list of forbidden words (files, clock, threads, random numbers, environment), and skips comments. Tested with fake code. Both real builds now fail with "ChessAppCore is missing"; they need the refactor when the reference build is updated. **Structure test (2026-12-18), passed:** I refactored a copy of the reference build to the new structure, as a builder would (+141 lines). All tests pass, pictures with 0 different cells. A drag threshold broken in `ChessAppCore` makes script 02 fail, so the scripts reach AppCore. Two findings, both fixed in the spec: AppCore needs `import CoreGraphics` for `CGRect.contains`, `minX`, `offsetBy` (Foundation gives only the type names), so the check allows it in AppCore; snapshot mode needs AppCore functions that set the state directly (`selected:` on an empty square). The refactored code is in `/Users/ded/Work/1sandbox/chess-app-reference-0.6-structure.tar.gz` (`Package.swift`, `Sources/`). Use it for the reference build update at the release. Not done: the real window was not started; the owner checks it with `CHECKLIST.md`.
 
-Still to do, in this order: item 8 (allowed libraries, from `app.json` or `SPEC.md`), item 3 (`texts.json`, `engine.json`), item 2 (rule IDs), the `kit/method/` documents, then the release (tag `v0.6`), the reference build update in place, and the empty-folder build.
+- Item 8 (libraries): the only list is `app.json` `libraries` (url, exact version, modules, `pure`, license, why); `SPEC.md` section 8 points to it, and it is empty for chess. The macOS `build.sh` checks every `.package(...)` call against it (exact version required, no path packages, no binary targets). Modules of `pure` libraries may be imported in Core and AppCore. `kit/method/libraries.md` says how to add one, with the license rule (MIT, BSD, Apache-2.0; no GPL family, because of the commercial licenses). Tested with 8 fake cases; the check does not see packages that a library itself needs.
+
+Still to do, in this order: item 3 (`texts.json`, `engine.json`), item 2 (rule IDs), the `kit/method/` documents, then the release (tag `v0.6`), the reference build update in place, and the empty-folder build.
 
 ## Next steps
 

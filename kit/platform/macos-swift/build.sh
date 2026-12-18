@@ -16,9 +16,27 @@ MIN="$(app_value minimumSystem)"
 xcrun --find swift >/dev/null 2>&1 || fail "Swift is missing. Run: xcode-select --install"
 [ -f Package.swift ] || fail "Package.swift does not exist yet"
 
-if grep -Eq '\.package\(|binaryTarget' Package.swift; then
-  fail "external packages are not allowed"
-fi
+# ---- Libraries (spec/kit/method/libraries.md) ----
+# Every package in Package.swift must be in the "libraries" list of spec/app/app.json,
+# with the same URL and the same exact version. Binary targets are never allowed.
+grep -q 'binaryTarget' Package.swift && fail "binary targets are not allowed"
+ALLOWED=""
+PURE_MODULES=()
+LIBS="$(app_value libraries 2>/dev/null)" || LIBS=0
+for ((i = 0; i < LIBS; i++)); do
+  ALLOWED+="$(app_value "libraries.$i.url") $(app_value "libraries.$i.version")"$'\n'
+  if [ "$(app_value "libraries.$i.pure" 2>/dev/null)" = "true" ]; then
+    while IFS= read -r MODULE; do PURE_MODULES+=("$MODULE"); done < <(app_list "libraries.$i.modules")
+  fi
+done
+# Package.swift as one line; each .package( call up to its first ")".
+while IFS= read -r CALL; do
+  URL="$(sed -nE 's/.*url:[[:space:]]*"([^"]*)".*/\1/p' <<< "$CALL")"
+  VERSION="$(sed -nE 's/.*exact:[[:space:]]*"([^"]*)".*/\1/p' <<< "$CALL")"
+  [ -n "$URL" ] || fail "a package without a URL is not allowed: $CALL"
+  [ -n "$VERSION" ] || fail "use .package(url: \"$URL\", exact: \"<version>\") with the version from spec/app/app.json"
+  grep -qxF "$URL $VERSION" <<< "$ALLOWED" || fail "$URL $VERSION is not in the libraries list of spec/app/app.json"
+done < <(tr '\n' ' ' < Package.swift | grep -oE '\.package\([^)]*\)')
 
 # ---- Structure (spec/kit/method/architecture.md, section 4) ----
 # check_part TARGET ALLOWED-IMPORT...: the target exists, imports only the allowed
@@ -54,9 +72,9 @@ check_part() {
 }
 CORE="$(app_value structure.core 2>/dev/null)" || fail "spec/app/app.json has no structure.core"
 APPCORE="$(app_value structure.appCore 2>/dev/null)" || fail "spec/app/app.json has no structure.appCore"
-check_part "$CORE" Foundation
+check_part "$CORE" Foundation ${PURE_MODULES[@]+"${PURE_MODULES[@]}"}
 # CoreGraphics gives the geometry of CGRect and CGPoint (contains, minX, offsetBy) for hit tests.
-check_part "$APPCORE" Foundation CoreGraphics "$CORE"
+check_part "$APPCORE" Foundation CoreGraphics "$CORE" ${PURE_MODULES[@]+"${PURE_MODULES[@]}"}
 
 swift build -c release
 BIN="$(swift build -c release --show-bin-path)"
