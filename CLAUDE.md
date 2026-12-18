@@ -56,7 +56,9 @@ Done (2026-12-18):
 
 - Item 8 (libraries): the only list is `app.json` `libraries` (url, exact version, modules, `pure`, license, why); `SPEC.md` section 8 points to it, and it is empty for chess. The macOS `build.sh` checks every `.package(...)` call against it (exact version required, no path packages, no binary targets). Modules of `pure` libraries may be imported in Core and AppCore. `kit/method/libraries.md` says how to add one, with the license rule (MIT, BSD, Apache-2.0; no GPL family, because of the commercial licenses). Tested with 8 fake cases; the check does not see packages that a library itself needs.
 
-Still to do, in this order: item 3 (`texts.json`, `engine.json`), item 2 (rule IDs), the `kit/method/` documents, then the release (tag `v0.6`), the reference build update in place, and the empty-folder build.
+- Item 3 (data files): `app/texts.json` (only the texts the spec already defined; no new accessibility labels, because of the lesson on chess polish) and `app/engine.json` (formulas stay in `engine-rules.md`, numbers by key). The app reads them at run time, like `design-values.json`; the kit also copies all resources to `build/Resources/` for the text tools. `SPEC.md` names texts by key, with the text of today next to it. The reference model and the cross-check read the same files. Checked: `regenerate --check` and the full cross-check (`best` included) give 0 differences; one changed number and one changed text make 15 expected files differ. The refactored copy reads both files and passes all tests; the archive is updated.
+
+Still to do, in this order: item 2 (rule IDs), the `kit/method/` documents, then the release (tag `v0.6`), the reference build update in place, and the empty-folder build.
 
 ## Next steps
 
@@ -95,8 +97,8 @@ Dropped from the earlier plan: the weather app skeleton inside this repository, 
 
 Follow this order for every behaviour or rule change:
 
-1. Change the rule in `app/SPEC.md` (or `app/engine-rules.md`, `app/design-values.json`).
-2. Change the reference model in `tools/ref/` the same way.
+1. Change the rule in `app/SPEC.md` (or `app/engine-rules.md`), or the value in `app/texts.json`, `app/engine.json` or `app/design-values.json`.
+2. Change the reference model in `tools/ref/` the same way. A change only to a value in `texts.json` or `engine.json` needs no model change, because the models read these files.
 3. Add or change tests: inputs in `app/tests/chess-tool/*.in`, scripts in `app/tests/scripts/`.
 4. `node tools/regenerate.mjs`, then read every changed expected file and make sure the change is what the rule says.
 5. For chess results, also run `bash tools/crosscheck/run.sh` (second, independent implementation; `best` takes minutes).

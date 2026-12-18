@@ -2,6 +2,7 @@
 # Builds the macOS app from Package.swift and Sources/ in the project folder.
 # Start it with: bash spec/kit/build.sh
 # The app name, targets, resources and bundle values come from spec/app/app.json.
+# The resources are copied into the app and into build/Resources/ for the text tools.
 set -euo pipefail
 source "$(dirname "$0")/../../lib.sh"
 
@@ -89,9 +90,13 @@ APP="build/$NAME.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/$EXE" "$APP/Contents/MacOS/$EXE"
+# The resources go into the app and into build/Resources/ for the text tools.
+rm -rf build/Resources
+mkdir -p build/Resources
 while IFS= read -r RES; do
   [ -e "spec/app/$RES" ] || fail "spec/app/$RES is missing"
   cp -R "spec/app/$RES" "$APP/Contents/Resources/$(basename "$RES")"
+  cp -R "spec/app/$RES" "build/Resources/$(basename "$RES")"
 done < <(app_list resources)
 
 cat > "$APP/Contents/Info.plist" <<PLIST

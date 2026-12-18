@@ -1,0 +1,13 @@
+{
+  "pawn": { "base": 100, "rankBonus": [0, 0, 0, 5, 15, 35, 70, 0], "centreBonus": 20 },
+  "knight": { "base": 300, "centreFactor": 8 },
+  "bishop": { "base": 315, "centreFactor": 5 },
+  "rook": { "base": 500, "seventhRankBonus": 20, "centreFileBonus": 10 },
+  "queen": { "base": 900, "centreFactor": 2 },
+  "king": {
+    "withQueen": { "backRankByFile": [20, 40, 40, 0, 0, 0, 40, 20], "advancePenalty": 25 },
+    "withoutQueen": { "centreFactor": 10 }
+  },
+  "mateScore": 100000,
+  "searchDepth": 3
+}

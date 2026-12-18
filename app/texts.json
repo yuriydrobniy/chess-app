@@ -1,0 +1,40 @@
+{
+  "window": { "title": "Local Chess" },
+  "menu": {
+    "about": "About Local Chess",
+    "quit": "Quit Local Chess",
+    "game": "Game",
+    "newGame": "New Game",
+    "undo": "Undo",
+    "flip": "Flip"
+  },
+  "buttons": { "undo": "Undo", "flip": "Flip", "newGame": "New Game" },
+  "newGameCard": {
+    "title": "New Game",
+    "opponent": "Opponent",
+    "computer": "Computer",
+    "twoPlayers": "Two Players",
+    "youPlay": "You play",
+    "white": "White",
+    "black": "Black",
+    "cancel": "Cancel",
+    "start": "Start"
+  },
+  "status": {
+    "checkmate": "Checkmate. {winner} wins.",
+    "stalemate": "Draw by stalemate.",
+    "insufficient": "Draw by insufficient material.",
+    "repetition": "Draw by repetition.",
+    "fiftyMove": "Draw by the 50-move rule.",
+    "computerThinking": "Computer is thinking…",
+    "toMoveCheck": "{side} to move. Check.",
+    "toMove": "{side} to move",
+    "sides": { "white": "White", "black": "Black" }
+  },
+  "accessibility": {
+    "square": "{square}, {side} {piece}",
+    "emptySquare": "{square}, empty",
+    "sides": { "white": "white", "black": "black" },
+    "pieces": { "king": "king", "queen": "queen", "rook": "rook", "bishop": "bishop", "knight": "knight", "pawn": "pawn" }
+  }
+}

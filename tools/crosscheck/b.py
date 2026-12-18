@@ -1,18 +1,20 @@
 # Implementation B: Python, different board, different generator, written from the rule text
-import sys,json
+import sys,json,os
 from gen_b import *
+# The numbers of the computer opponent (engine-rules.md).
+E=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','app','engine.json')))
 def name(m): return chr(97+m[0][0])+str(m[0][1]+1)+chr(97+m[1][0])+str(m[1][1]+1)+(m[2] or '')
 def ev(B):
     has={'w':'Q' in B.values(),'b':'q' in B.values()};tot={'w':0,'b':0}
     for (f,rank),p in B.items():
         s=col(p);r=rank if s=='w' else 7-rank;k=p.upper();c=min(f,7-f)+min(r,7-r);central=f in(3,4)
-        if k=='P':v=100+{3:5,4:15,5:35,6:70}.get(r,0)+(20 if central and r in(3,4) else 0)
-        elif k=='N':v=300+8*c
-        elif k=='B':v=315+5*c
-        elif k=='R':v=500+20*(r==6)+10*central
-        elif k=='Q':v=900+2*c
-        elif has['b' if s=='w' else 'w']:v=-25*r if r else {1:40,2:40,6:40,0:20,7:20}.get(f,0)
-        else:v=10*c
+        if k=='P':v=E['pawn']['base']+E['pawn']['rankBonus'][r]+(E['pawn']['centreBonus'] if central and r in(3,4) else 0)
+        elif k=='N':v=E['knight']['base']+E['knight']['centreFactor']*c
+        elif k=='B':v=E['bishop']['base']+E['bishop']['centreFactor']*c
+        elif k=='R':v=E['rook']['base']+E['rook']['seventhRankBonus']*(r==6)+E['rook']['centreFileBonus']*central
+        elif k=='Q':v=E['queen']['base']+E['queen']['centreFactor']*c
+        elif has['b' if s=='w' else 'w']:v=-E['king']['withQueen']['advancePenalty']*r if r else E['king']['withQueen']['backRankByFile'][f]
+        else:v=E['king']['withoutQueen']['centreFactor']*c
         tot[s]+=v
     return tot['w']-tot['b']
 def insuff(B):
@@ -24,7 +26,7 @@ def pkey(P):
 def noisy(B,e,m): return m[1] in B or m[2] is not None or (B[m[0]].lower()=='p' and m[1]==e)
 def val(P,h,d,ply,a,b,H):
     B,s,c,e=P;M=gen(P)
-    if not M:return -(100000-ply) if chk(B,s) else 0
+    if not M:return -(E['mateScore']-ply) if chk(B,s) else 0
     if insuff(B) or h>=100:return 0
     k=pkey(P)
     if H.count(k)>=2:return 0

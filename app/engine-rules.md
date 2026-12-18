@@ -1,6 +1,8 @@
 # Computer opponent: exact rules
 
-Used together with `SPEC.md`.
+Used together with `SPEC.md`. The numbers are in `engine.json`; this file names them by their keys, for example `knight.base`. The worked examples in section 6 use the numbers in `engine.json` today.
+
+Do not copy the numbers into the code. `ChessCore` gets them as a value, which the app and `chess-tool` read from `engine.json` (`SPEC.md` section 8).
 
 The computer has one level. It uses no randomness, no clock and no opening book. **The same game must give the same computer move on every Mac.**
 
@@ -20,27 +22,21 @@ Add the points of all White pieces and subtract the points of all Black pieces. 
 
 | Piece | Points |
 |---|---|
-| Pawn | 100 + rank bonus + centre bonus |
-| Knight | 300 + 8 × c |
-| Bishop | 315 + 5 × c |
-| Rook | 500, + 20 if r = 6, + 10 if f is 3 or 4 |
-| Queen | 900 + 2 × c |
+| Pawn | `pawn.base` + `pawn.rankBonus[r]` + (`pawn.centreBonus` if f is 3 or 4 **and** r is 3 or 4) |
+| Knight | `knight.base` + `knight.centreFactor` × c |
+| Bishop | `bishop.base` + `bishop.centreFactor` × c |
+| Rook | `rook.base`, + `rook.seventhRankBonus` if r = 6, + `rook.centreFileBonus` if f is 3 or 4 |
+| Queen | `queen.base` + `queen.centreFactor` × c |
 | King | see below |
 
-**Pawn rank bonus**
-
-| r | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|---|---|
-| Bonus | 0 | 0 | 5 | 15 | 35 | 70 |
-
-**Pawn centre bonus:** + 20 if f is 3 or 4 **and** r is 3 or 4.
+`[r]` and `[f]` are the item with that number in a list, counted from 0.
 
 **King**
 
 - If the **opponent** has at least one queen:
-  - r = 0: 40 if f is 1, 2 or 6; 20 if f is 0 or 7; otherwise 0
-  - r ≥ 1: −25 × r
-- If the opponent has no queen: 10 × c
+  - r = 0: `king.withQueen.backRankByFile[f]`
+  - r ≥ 1: −`king.withQueen.advancePenalty` × r
+- If the opponent has no queen: `king.withoutQueen.centreFactor` × c
 
 `evaluation` is always from White's side. `evaluationForSideToMove` is the same number if White is to move, and its negative if Black is to move.
 
@@ -50,7 +46,7 @@ Add the points of all White pieces and subtract the points of all Black pieces. 
 
 Do these steps in this order:
 
-1. No legal moves and the king is in check: return `-(100000 - ply)`.
+1. No legal moves and the king is in check: return `-(mateScore - ply)`.
 2. No legal moves and the king is not in check: return `0`.
 3. The position is a draw by insufficient material, repetition or the 50-move rule, as defined in `SPEC.md` section 4: return `0`.
 4. If `depth > 0`: return the largest `-value(next, depth - 1, ply + 1)` over **all** legal moves.
@@ -64,7 +60,7 @@ Notes:
 
 ## 4. Choosing the move
 
-1. For every legal move, calculate `score = -value(next, 2, 1)`. This looks 3 half-moves ahead, plus captures and promotions.
+1. For every legal move, calculate `score = -value(next, searchDepth - 1, 1)`. This looks `searchDepth` half-moves ahead (3 today), plus captures and promotions.
 2. Choose the move with the highest score.
 3. If several moves have the same highest score, choose the one whose text comes first in alphabetical order. Example: `b1c3` comes before `g1f3`.
 

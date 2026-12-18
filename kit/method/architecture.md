@@ -24,6 +24,10 @@ Dependencies go in one direction only: Core ← AppCore ← Effects and UI ← t
 - Background work carries a number from the state that started it. If the number in the result is not the current one, AppCore ignores the result. Thus an old result never changes a newer state.
 - The design values and other read-only data are given to AppCore as values. AppCore does not read files.
 
+## 2a. Data files
+
+Every text the app shows, every design value and every number that sets behaviour (for example the values of a game opponent) is in a data file in `app/`, for example `texts.json`, `design-values.json`, `engine.json`. The app reads these files at run time from its resources; the code never contains a copy. Thus a change to a text or a number changes only the data file, and a builder cannot copy a value wrong. Core and AppCore get the values from the Effects part, as values. The `resources` list in `app.json` names the files; the kit copies them into the app and next to the text tools.
+
 ## 3. Test modes use the same code
 
 - **Script mode** sends each script command as an event to the same update function. Its own runner does the effects at once and in order, so a script always gives the same result. Effects that depend on time (for example a minimum wait) are skipped. Background work is held until a script command asks for it.

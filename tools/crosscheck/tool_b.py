@@ -29,7 +29,7 @@ def run(l):
     if c=='perft':return str(perft(P,int(q[2])))
     if c=='eval':return str(ev(P[0]))
     mv=q[2].split() if len(q)>2 else []
-    if c=='best':r=best(fen,3,mv);return f'{r[0]} {r[1]}'
+    if c=='best':r=best(fen,E['searchDepth'],mv);return f'{r[0]} {r[1]}'
     H=[];S=[]
     for u in mv:
         if result(P,h,H)!='none':return 'error'

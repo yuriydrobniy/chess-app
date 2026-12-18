@@ -2,6 +2,8 @@
 import * as A from './a.mjs';import{san}from'./tool.mjs';import fs from 'fs';import os from 'os';import path from 'path';
 const S='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const DV=JSON.parse(fs.readFileSync(new URL('../../app/design-values.json',import.meta.url),'utf8'));
+const TX=JSON.parse(fs.readFileSync(new URL('../../app/texts.json',import.meta.url),'utf8')).status;
+const fill=(t,k,v)=>t.replace('{'+k+'}',v);
 const nm=s=>'abcdefgh'[s&7]+((s>>3)+1),sq=n=>n.charCodeAt(0)-97+8*(n[1]-1);
 function replay(moves){let P=A.parse(S),H=[],sans=[];for(const u of moves){if(A.outcome(P,A.moves(P),H))return null;const m=A.moves(P).find(x=>A.uci(x)===u);if(!m)return null;sans.push(san(P,m));H.push(A.key(P));P=m.N}return{P,H,sans,o:A.outcome(P,A.moves(P),H)}}
 export class App{
@@ -58,8 +60,8 @@ export class App{
   else if(k==='escape'){if(c&&c.t==='new')this.button('cancel');else if(c)this.cancelPromo();else this.sel=null}else throw Error('key '+k)}
  wait(){if(this.compTurn()){const g=this.g;this.moves=[...this.moves,A.best(g.P,g.H).u];this.save()}}
  state(){const g=this.g,o=g.o,P=g.P,last=this.moves.at(-1);let st;
-  if(o==='checkmate')st=`Checkmate. ${this.side()==='white'?'Black':'White'} wins.`;else if(o)st={stalemate:'Draw by stalemate.',insufficient:'Draw by insufficient material.',repetition:'Draw by repetition.','fifty-move':'Draw by the 50-move rule.'}[o];
-  else if(this.compTurn())st='Computer is thinking…';else st=`${this.side()==='white'?'White':'Black'} to move${A.inCheck(P)?'. Check.':''}`;
+  if(o==='checkmate')st=fill(TX.checkmate,'winner',TX.sides[this.side()==='white'?'black':'white']);else if(o)st=TX[{stalemate:'stalemate',insufficient:'insufficient',repetition:'repetition','fifty-move':'fiftyMove'}[o]];
+  else if(this.compTurn())st=TX.computerThinking;else st=fill(A.inCheck(P)?TX.toMoveCheck:TX.toMove,'side',TX.sides[this.side()]);
   let saved='none';if(fs.existsSync(this.file)){const r=this.read();if(!r)saved='damaged';else saved=[r.mode,r.humanSide,r.flipped,...r.moves].join(' ')}
   const c=this.card;const on=x=>x?'on':'off';
   return[`status: ${st}`,`board: ${A.toFen(P).split(' ')[0]}`,`bottom: ${this.flipped?'black':'white'}`,`selected: ${this.sel==null?'-':nm(this.sel)}`,`legal: ${this.legal().map(nm).sort().join(' ')||'-'}`,

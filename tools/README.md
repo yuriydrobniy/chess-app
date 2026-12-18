@@ -5,9 +5,9 @@ Tools to change the package. `kit/install.sh` does not copy them to the builder,
 | Path | What it is |
 |---|---|
 | `regenerate.mjs` | Recomputes every `.expected` file in `app/tests/` from its input. `--check` only reports differences |
-| `ref/a.mjs` | Reference chess rules and computer opponent (`engine-rules.md`) |
+| `ref/a.mjs` | Reference chess rules and computer opponent (`engine-rules.md`). Reads `app/engine.json` |
 | `ref/tool.mjs` | Reference `chess-tool`. Run: `node ref/tool.mjs < ../app/tests/chess-tool/play.in` |
-| `ref/app.mjs` | Reference model of the app behaviour for script mode |
+| `ref/app.mjs` | Reference model of the app behaviour for script mode. Reads `app/texts.json` and `app/design-values.json` |
 | `ref/runscript.mjs` | Runs one script: `node ref/runscript.mjs <script> <empty-data-folder>` |
 | `crosscheck/` | Second, independent implementation in Python. `bash crosscheck/run.sh` |
 | `preview/mock.py`, `preview/shot.py` | Draw a layout preview from `design-values.json` (needs Python Playwright) |

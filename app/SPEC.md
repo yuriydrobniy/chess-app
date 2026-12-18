@@ -11,13 +11,17 @@ Paths in this file are relative to `spec/app/`, unless they belong to your work 
 | `SPEC.md` | Features, behaviour, texts, technical rules |
 | `engine-rules.md` | How the computer chooses its move |
 | `design-values.json` | Every position, size, colour and font size |
+| `texts.json` | Every text the app shows, and the accessibility texts for squares |
+| `engine.json` | The numbers of the computer opponent: piece values, bonuses, search depth |
 | `app.json` | Name, platform, targets and resources, for the kit scripts |
 | `assets/pieces/` | 12 piece images, 240 × 240 pixels, transparent |
 | `tests/` | Inputs and expected results: `chess-tool/` for `chess-tool`, `scripts/` for script mode, `pictures/` for the picture test |
 | `design/` | Reference pictures of each screen state |
 | `CHECKLIST.md` | Short manual check for a person, not for you |
 
-If two files disagree, this order decides: `SPEC.md`, `engine-rules.md`, `design-values.json`, `design/`.
+If two files disagree, this order decides: `SPEC.md`, `engine-rules.md`, `engine.json`, `texts.json`, `design-values.json`, `design/`.
+
+**Texts:** `texts.json` has every text. `{name}` in a text is a placeholder. In this file a text is named by its key, for example `newGameCard.title`, or shown as it is in `texts.json` today. If they differ, `texts.json` decides.
 
 ## 2. Rules for this app
 
@@ -60,7 +64,7 @@ Two positions are the same when the pieces, the side to move, the castling right
 
 ## 5. Screen
 
-There is one window with the title `Local Chess`. Its content size is fixed and it cannot be resized or shown full screen. Closing the window quits the app.
+There is one window with the title `window.title`. Its content size is fixed and it cannot be resized or shown full screen. Closing the window quits the app.
 
 Take all positions, sizes and colours from `design-values.json`. Colours are sRGB. The app always looks the same in macOS light and dark mode.
 
@@ -89,7 +93,7 @@ Take all positions, sizes and colours from `design-values.json`. Colours are sRG
 
 ### New Game card
 
-It appears over the whole window, with the scrim behind it. Clicking the scrim does nothing. Texts: title `New Game`; label `Opponent` with options `Computer` and `Two Players`; label `You play` with options `White` and `Black`; buttons `Cancel` and `Start`.
+It appears over the whole window, with the scrim behind it. Clicking the scrim does nothing. Texts, all under `newGameCard`: `title`; label `opponent` with options `computer` and `twoPlayers`; label `youPlay` with options `white` and `black`; buttons `cancel` and `start`.
 
 ### Promotion card
 
@@ -154,9 +158,9 @@ Turns the board around. It changes nothing else and keeps the selection.
 | Escape | `Cancel` in the New Game card, if enabled; cancel promotion; otherwise clear the selection |
 | Command-Q, Command-W | Quit at once, without a question |
 
-The menu bar has the app menu (`About Local Chess`, `Quit Local Chess`) and a `Game` menu (`New Game`, `Undo`, `Flip`). Items that macOS adds by itself are allowed. The `Game` menu items do exactly what Command-N, Command-Z and Command-F do. While a card is open, `New Game`, `Undo` and `Flip` are disabled everywhere.
+The menu bar has the app menu (`menu.about`, `menu.quit`) and a `menu.game` menu (`menu.newGame`, `menu.undo`, `menu.flip`). Items that macOS adds by itself are allowed. The `Game` menu items do exactly what Command-N, Command-Z and Command-F do. While a card is open, `New Game`, `Undo` and `Flip` are disabled everywhere.
 
-Every control and every square has an accessibility label. Squares use the form `e4, white pawn` or `e4, empty`. While a card is open, only the card can be reached with accessibility tools.
+Every control and every square has an accessibility label. Squares use `accessibility.square` or `accessibility.emptySquare`, for example `e4, white pawn` or `e4, empty`: `{square}` is the square name, `{side}` and `{piece}` come from `accessibility.sides` and `accessibility.pieces`. While a card is open, only the card can be reached with accessibility tools.
 
 ### Saving
 
@@ -175,18 +179,18 @@ Every control and every square has an accessibility label. Squares use the form 
 
 ## 7. Status texts
 
-Use exactly these texts. The first matching row applies.
+Use exactly these texts from `texts.json`, under `status`. The first matching row applies. `{winner}` and `{side}` are `status.sides.white` or `status.sides.black`.
 
-| Situation | Text |
-|---|---|
-| Checkmate | `Checkmate. White wins.` or `Checkmate. Black wins.` |
-| Stalemate | `Draw by stalemate.` |
-| Insufficient material | `Draw by insufficient material.` |
-| Repetition | `Draw by repetition.` |
-| 50-move rule | `Draw by the 50-move rule.` |
-| It is the computer's turn | `Computer is thinking…` |
-| Check | `White to move. Check.` or `Black to move. Check.` |
-| Otherwise | `White to move` or `Black to move` |
+| Situation | Key | Text today |
+|---|---|---|
+| Checkmate | `checkmate`, `{winner}` is the side that gave mate | `Checkmate. White wins.` |
+| Stalemate | `stalemate` | `Draw by stalemate.` |
+| Insufficient material | `insufficient` | `Draw by insufficient material.` |
+| Repetition | `repetition` | `Draw by repetition.` |
+| 50-move rule | `fiftyMove` | `Draw by the 50-move rule.` |
+| It is the computer's turn | `computerThinking` | `Computer is thinking…` |
+| Check | `toMoveCheck`, `{side}` is the side to move | `White to move. Check.` |
+| Otherwise | `toMove`, `{side}` is the side to move | `White to move` |
 
 ## 8. Technical rules
 
@@ -221,7 +225,7 @@ The events and effects of `ChessAppCore` are at least these. You choose their na
 
 `ChessAppCore` ignores a computer move whose number is not the current one (section 6, Computer).
 
-`spec/kit/build.sh` creates `build/Local Chess.app` and copies `design-values.json` and the folder `pieces/` (from `assets/pieces/`) into its `Contents/Resources` folder. The app reads both from there when it starts. **Do not copy the design values into the code.** If a file is missing, the app prints the file name to standard error and exits with code 1.
+`spec/kit/build.sh` creates `build/Local Chess.app` and copies `design-values.json`, `texts.json`, `engine.json` and the folder `pieces/` (from `assets/pieces/`) into its `Contents/Resources` folder. It also copies them into `build/Resources/` for `chess-tool`. The app reads them from its `Contents/Resources` folder when it starts. **Do not copy values or texts from these files into the code.** `ChessCore` gets the engine values and `ChessAppCore` gets the design values and texts as values; they do not read files. If a file is missing or not valid, the app prints the file name to standard error and exits with code 1.
 
 The bundle identifier is `local.chess.app`. Piece images are named `wK.png`, `wQ.png`, `wR.png`, `wB.png`, `wN.png`, `wP.png` and the same with `b`.
 
@@ -231,7 +235,7 @@ The allowed libraries are listed in `app.json` under `libraries`, each with its 
 
 ### chess-tool
 
-It reads commands from standard input, one per line, with fields separated by a tab. It writes exactly one line per command. `moves` is a list such as `e2e4 e7e5`, separated by spaces, and may be empty. It is played from the FEN position before the command runs.
+It reads `engine.json` from the folder `Resources` next to its executable (`build/Resources/engine.json`). If the file is missing or not valid, it prints the file name to standard error and exits with code 1. It reads commands from standard input, one per line, with fields separated by a tab. It writes exactly one line per command. `moves` is a list such as `e2e4 e7e5`, separated by spaces, and may be empty. It is played from the FEN position before the command runs.
 
 | Command | Output |
 |---|---|

@@ -5,7 +5,7 @@
   "executable": "LocalChess",
   "bundleId": "local.chess.app",
   "category": "public.app-category.board-games",
-  "resources": ["design-values.json", "assets/pieces"],
+  "resources": ["design-values.json", "texts.json", "engine.json", "assets/pieces"],
   "tools": ["chess-tool"],
   "structure": { "core": "ChessCore", "appCore": "ChessAppCore" },
   "libraries": [],

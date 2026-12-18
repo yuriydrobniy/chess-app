@@ -85,6 +85,8 @@ The script replaces only `spec/` in the project folder. It does not change your 
 | `app/SPEC.md` | The main specification: features, behaviour, texts, technical rules |
 | `app/engine-rules.md` | How the computer chooses its move |
 | `app/design-values.json` | Every position, size, colour and font size |
+| `app/texts.json` | Every text the app shows |
+| `app/engine.json` | The numbers of the computer opponent |
 | `app/app.json` | App name, platform, targets and resources, for the kit scripts |
 | `app/assets/pieces/` | 12 original piece images |
 | `app/tests/` | Inputs and expected results for the tests, and 13 behaviour scripts |
