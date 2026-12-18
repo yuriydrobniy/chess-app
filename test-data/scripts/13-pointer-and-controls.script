@@ -1,0 +1,49 @@
+# Pointer rules (SPEC.md section 6, Moving, Controls) and script line format (section 8).
+# Spaces at the start of a line and a tab between words are allowed.
+   state
+# A short press on e2 that ends on e3 after 3 points is a click on e2, not a move to e3.
+pointer-down	400 521
+pointer-move 400 519
+pointer-up 400 518
+state
+# Press on Flip, release outside it: nothing. Press on Flip, release on Undo: nothing.
+pointer-down 904 604
+pointer-up 904 700
+pointer-down 904 604
+pointer-up 776 604
+state
+# Leave Flip and come back before the release: it flips, and the selection stays.
+pointer-down 904 604
+pointer-move 904 700
+pointer-move 904 604
+pointer-up 904 604
+state
+button flip
+# Promotion card. Press inside, release outside: the card stays open.
+drag b7 a8
+pointer-down 264 360
+pointer-up 20 20
+# Press outside, release inside: the card stays open.
+pointer-down 20 20
+pointer-up 264 360
+# Press on the queen, release on the rook: nothing.
+pointer-down 216 360
+pointer-up 312 360
+state
+# Press and release outside: the promotion is cancelled.
+pointer-down 20 20
+pointer-up 30 30
+state
+# New Game card. Press on Start, release outside the card: nothing.
+button new-game
+pointer-down 592 476
+pointer-up 592 540
+# Press on Two Players, release on Computer: nothing.
+pointer-down 592 316
+pointer-up 408 316
+state
+# Real clicks on Two Players and Start.
+pointer-down 592 316
+pointer-up 592 316
+click-point 592 476
+state

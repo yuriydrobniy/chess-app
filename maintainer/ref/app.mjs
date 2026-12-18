@@ -1,6 +1,7 @@
 // Reference model of the app behaviour, driven by test scripts.
 import * as A from './a.mjs';import{san}from'./tool.mjs';import fs from 'fs';import os from 'os';import path from 'path';
 const S='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const DV=JSON.parse(fs.readFileSync(new URL('../../design-values.json',import.meta.url),'utf8'));
 const nm=s=>'abcdefgh'[s&7]+((s>>3)+1),sq=n=>n.charCodeAt(0)-97+8*(n[1]-1);
 function replay(moves){let P=A.parse(S),H=[],sans=[];for(const u of moves){if(A.outcome(P,A.moves(P),H))return null;const m=A.moves(P).find(x=>A.uci(x)===u);if(!m)return null;sans.push(san(P,m));H.push(A.key(P));P=m.N}return{P,H,sans,o:A.outcome(P,A.moves(P),H)}}
 export class App{
@@ -24,10 +25,21 @@ export class App{
  // geometry
  center(n){const s=sq(n),f=s&7,r=s>>3,x=this.flipped?7-f:f,y=this.flipped?r:7-r;return[40+80*x+40,40+80*y+40]}
  at([x,y]){if(x<40||y<40||x>=680||y>=680)return null;let f=Math.floor((x-40)/80),r=7-Math.floor((y-40)/80);if(this.flipped){f=7-f;r=7-r}return r*8+f}
- down(p){if(this.card)return;const s=this.at(p);this.press={p,s,was:this.sel===s&&s!=null,piece:this.selectable(s),drag:false};if(this.press.piece)this.sel=s}
+ // controls: buttons, card options and promotion pieces, from design-values.json
+ controlAt([x,y]){const D=DV,inR=(r,ox=0,oy=0)=>x>=ox+r.x&&x<ox+r.x+r.width&&y>=oy+r.y&&y<oy+r.y+r.height,c=this.card;
+  if(c&&c.t==='new'){const k=D.newGameCard,o=[['computer','computerOption'],['two-players','twoPlayersOption'],['white','whiteOption'],['black','blackOption'],['cancel','cancelButton'],['start','startButton']];
+   for(const[n,v]of o)if(inR(k[v],k.x,k.y))return n;return null}
+  if(c&&c.t==='promo'){const k=D.promotionCard;for(let i=0;i<4;i++){const r={x:k.firstOption.x+i*(k.optionSize+k.optionGap),y:k.firstOption.y,width:k.optionSize,height:k.optionSize};if(inR(r,k.x,k.y))return k.order[i]}return null}
+  const m=D.main;for(const[n,v]of[['undo','undoButton'],['flip','flipButton'],['new-game','newGameButton']])if(inR(m[v]))return n;return null}
+ inPromo([x,y]){const k=DV.promotionCard;return x>=k.x&&x<k.x+k.width&&y>=k.y&&y<k.y+k.height}
+ down(p){const ctl=this.controlAt(p);if(ctl){this.press={ctl};return}
+  if(this.card){this.press={card:true,outside:this.card.t==='promo'&&!this.inPromo(p)};return}
+  const s=this.at(p);this.press={p,s,was:this.sel===s&&s!=null,piece:this.selectable(s),drag:false};if(this.press.piece)this.sel=s}
  move(p){const q=this.press;if(q&&q.piece&&Math.hypot(p[0]-q.p[0],p[1]-q.p[1])>=4)q.drag=true}
- up(p){if(this.card){if(this.card.t==='promo'&&!(p[0]>=160&&p[0]<560&&p[1]>=304&&p[1]<416))this.cancelPromo();return}
-  const q=this.press;this.press=null;if(!q)return;const s=this.at(p);
+ up(p){const q=this.press;this.press=null;if(!q)return;
+  if(q.ctl){if(this.controlAt(p)===q.ctl)this.button(q.ctl);return}
+  if(q.card){if(this.card&&this.card.t==='promo'&&q.outside&&!this.inPromo(p))this.cancelPromo();return}
+  if(this.card)return;const s=this.at(p);
   if(q.drag){if(s!=null&&this.legal().includes(s))this.tryMove(this.sel,s);else this.sel=null;return}
   if(q.piece){if(q.was)this.sel=null;return}
   if(s!==q.s)return;
@@ -55,11 +67,16 @@ export class App{
    `card: ${!c?'none':c.t==='promo'?'promotion':`new-game opponent=${c.opp} side=${c.side} cancel=${on(this.hasGame)}`}`,
    `buttons: undo=${on(this.canUndo())} flip=${on(!c)} new-game=${on(!c)}`,`saved: ${saved}`]}
 }
-export function runScript(text,dir){const a=new App(dir),out=[];text.split('\n').forEach((raw,i)=>{const l=raw.trim();if(!l||l.startsWith('#'))return;const[c,...x]=l.split(/\s+/);
+const ARGS={click:'q','drag':'qq','drag-short':'q','click-point':'nn','pointer-down':'nn','pointer-move':'nn','pointer-up':'nn',button:'b',key:'k','wait-computer':'',restart:'',state:''};
+const BUTTONS=['undo','flip','new-game','computer','two-players','white','black','cancel','start','queen','rook','bishop','knight'],KEYS=['cmd-n','cmd-z','cmd-f','return','escape'];
+export function runScript(text,dir){const a=new App(dir),out=[];text.split('\n').forEach((raw,i)=>{const l=raw.trim();if(!l||l.startsWith('#'))return;const[c,...x]=l.split(/[ \t]+/);
+ const t=ARGS[c],bad=()=>{throw Error('error at line '+(i+1))};if(t===undefined||x.length!==t.length)bad();
+ [...t].forEach((k,j)=>{const v=x[j];if(k==='q'&&!/^[a-h][1-8]$/.test(v)||k==='n'&&!/^\d+$/.test(v)||k==='b'&&!BUTTONS.includes(v)||k==='k'&&!KEYS.includes(v))bad()});
  if(c==='click'){const p=a.center(x[0]);a.down(p);a.up(p)}
  else if(c==='drag'){const p=a.center(x[0]),q=a.center(x[1]);a.down(p);for(let k=1;k<=10;k++)a.move([p[0]+(q[0]-p[0])*k/10,p[1]+(q[1]-p[1])*k/10]);a.up(q)}
  else if(c==='drag-short'){const p=a.center(x[0]),q=[p[0]+3,p[1]];a.down(p);a.move(q);a.up(q)}
  else if(c==='click-point'){const p=[+x[0],+x[1]];a.down(p);a.up(p)}
+ else if(c==='pointer-down')a.down([+x[0],+x[1]]);else if(c==='pointer-move')a.move([+x[0],+x[1]]);else if(c==='pointer-up')a.up([+x[0],+x[1]])
  else if(c==='button')a.button(x[0]);else if(c==='key')a.key(x[0]);else if(c==='wait-computer')a.wait();else if(c==='restart')a.launch();
  else if(c==='state')out.push(`state at line ${i+1}`,...a.state(),'');else throw Error('line '+(i+1))});return out.map(l=>l+'\n').join('')}
 if(process.argv[1].endsWith('app.mjs')){const d=fs.mkdtempSync(path.join(os.tmpdir(),'lc-'));if(process.argv[3])fs.copyFileSync(process.argv[3],d+'/game.json');process.stdout.write(runScript(fs.readFileSync(process.argv[2],'utf8'),d))}

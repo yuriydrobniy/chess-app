@@ -2,6 +2,19 @@
 
 The newest version is first. When the package is updated, the agent applies every change after the version it last built.
 
+## 0.5.3
+
+The 11 decisions of the reference build are rules now. An app that already made these choices needs only the new script commands.
+
+- New script commands `pointer-down X Y`, `pointer-move X Y` and `pointer-up X Y` (section 8). They call the same input layer as the other commands.
+- New script `13-pointer-and-controls` and one new `errors` test.
+- Section 6, Moving: a short press on a piece that ends on a neighbouring square, before the pointer moved 4 points, is a click on the pressed piece. The promotion card is cancelled only if the press starts and ends outside it.
+- Section 6, new part Controls: a control acts only if the press and the release are inside the same control. It looks pressed only while the pointer is down and inside it.
+- Section 6, Keyboard and menu: Enter on the numeric keypad acts as Return. The `Game` menu items do exactly what their keys do.
+- Section 8, chess-tool: a half-move number below 0 is an error.
+- Section 8, Pictures: `selected:` accepts any square. `promotion:` with a move that is not a legal promotion is an unknown state.
+- Section 8, Script mode: spaces at the start and end of a line are ignored, and words are separated by spaces or tabs. A line with too many or too few words, or a number that is not a whole number, is an error. Wrong `--script` arguments or an unreadable script exit with code 1.
+
 ## 0.5.2
 
 The package is complete. The app's behaviour does not change.

@@ -4,7 +4,7 @@ This repository does not contain an app. It contains everything an AI coding age
 
 Give this package to any AI coding agent on any Mac. The agent writes all the source code. Every build gives almost the same app: the same rules, features, texts and computer moves, and nearly the same look. The code inside can be different.
 
-**Version 0.5.2.** The first complete version: the specification, the reference pictures and all tests.
+**Version 0.5.3.** The first complete version: the specification, the reference pictures and all tests.
 
 ## The app
 
@@ -85,7 +85,7 @@ The script replaces only `spec/` in the project folder. It does not change your 
 | `engine-rules.md` | How the computer chooses its move |
 | `design-values.json` | Every position, size, colour and font size |
 | `pieces/` | 12 original piece images |
-| `test-data/` | Inputs and expected results for the tests, and 12 behaviour scripts |
+| `test-data/` | Inputs and expected results for the tests, and 13 behaviour scripts |
 | `build.sh` | Builds the app |
 | `run-tests.sh`, `tools/` | Check the built app |
 | `design/` | Reference pictures of the 9 screen states |

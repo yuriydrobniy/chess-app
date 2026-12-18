@@ -1,6 +1,6 @@
 # Local Chess for macOS: specification
 
-Version 0.5.2, 16 December 2026.
+Version 0.5.3, 16 December 2026.
 
 **You are the coding agent. Build the complete app from this package. You write all the app's source code.**
 
@@ -131,11 +131,16 @@ It appears over the board, with the scrim over the whole window. It shows four p
 - A player can select only pieces of the side to move and, against the computer, only their own pieces.
 - **Click:** click a piece to select it, then click a legal target to move. Clicking another own piece selects that one. Clicking the selected piece or any other square clears the selection.
 - **Drag:** pressing on an own piece selects it. After the pointer has moved 4 points, the piece follows it, centred under the pointer, and its original square looks empty. Releasing on a legal target moves the piece. Releasing anywhere else puts it back and clears the selection.
-- A press and release without a drag is one click: a piece that was not selected before stays selected, and a piece that was already selected is cleared.
+- A press and release without a drag is one click: a piece that was not selected before stays selected, and a piece that was already selected is cleared. This is also true when the pointer moved less than 4 points and is released on a neighbouring square: it is a click on the pressed piece.
 - A press on a square without a selectable piece does nothing. When the pointer is released on the same square, it counts as a click on that square.
 - For castling, move the king two squares. Moving the king onto the rook does not castle.
-- **Promotion:** the promotion card opens first, and the move is made after the choice. Until then the pawn stays on its old square. Clicking outside the card or pressing Escape cancels the move and clears the selection. A click inside the card but not on a piece does nothing.
+- **Promotion:** the promotion card opens first, and the move is made after the choice. Until then the pawn stays on its old square. A click outside the card or pressing Escape cancels the move and clears the selection. It cancels only if the press starts and ends outside the card. A click inside the card but not on a piece does nothing.
 - After the game ends, no piece can be selected.
+
+### Controls
+
+- Buttons, options and promotion pieces act when the pointer is released inside the same control where the press started. A release outside it, or on another control, does nothing.
+- A control looks pressed only while the pointer is down and inside it.
 
 ### Computer
 
@@ -164,11 +169,11 @@ Turns the board around. It changes nothing else and keeps the selection.
 | Command-N | New Game |
 | Command-Z | Undo |
 | Command-F | Flip |
-| Return | `Start`, when the New Game card is open |
+| Return, or Enter on the numeric keypad | `Start`, when the New Game card is open |
 | Escape | `Cancel` in the New Game card, if enabled; cancel promotion; otherwise clear the selection |
 | Command-Q, Command-W | Quit at once, without a question |
 
-The menu bar has the app menu (`About Local Chess`, `Quit Local Chess`) and a `Game` menu (`New Game`, `Undo`, `Flip`). Items that macOS adds by itself are allowed. While a card is open, `New Game`, `Undo` and `Flip` are disabled everywhere.
+The menu bar has the app menu (`About Local Chess`, `Quit Local Chess`) and a `Game` menu (`New Game`, `Undo`, `Flip`). Items that macOS adds by itself are allowed. The `Game` menu items do exactly what Command-N, Command-Z and Command-F do. While a card is open, `New Game`, `Undo` and `Flip` are disabled everywhere.
 
 Every control and every square has an accessibility label. Squares use the form `e4, white pawn` or `e4, empty`. While a card is open, only the card can be reached with accessibility tools.
 
@@ -236,7 +241,7 @@ It writes `error` and continues in these cases:
 - FEN without six fields, with an unreadable field, or without exactly one king of each colour;
 - a pawn on rank 1 or 8;
 - an en passant square that is not on rank 6 with White to move, or on rank 3 with Black to move;
-- a full-move number below 1;
+- a half-move number below 0, or a full-move number below 1;
 - illegal move, or a move after the game has ended (section 4). A promotion move without its letter (`a7a8`) is illegal;
 - `best` when the game has ended.
 
@@ -257,6 +262,8 @@ The picture must also contain the correct visible part of the move list. SwiftUI
 | `new-game` | The same, with the New Game card open and `Cancel` enabled |
 | `promotion:a7a8` | The same, with the promotion card open for this move |
 
+`selected:` accepts any square name. The square is shown as selected, also if it has no piece. `promotion:` is an unknown state if the move is not a legal promotion in the saved game.
+
 If it is the computer's turn, the status is `Computer is thinking…`. If the game file is missing or damaged, or the state is unknown, the app writes the reason to standard error and exits with code 1 without writing a picture.
 
 ### Script mode
@@ -265,7 +272,7 @@ If it is the computer's turn, the status is `Computer is thinking…`. If the ga
 
 **Input must go through the app's own code.** Write all mouse, keyboard and button handling as one input layer: pointer down, pointer moved and pointer up with a position in window points, key presses, and control actions. The views translate real events into calls to this layer. Script mode calls the same layer. Do not write a second, simpler path for the tests.
 
-Script lines are read in order. Empty lines and lines starting with `#` are ignored.
+Script lines are read in order. Spaces at the start and the end of a line are ignored. Empty lines and lines starting with `#` are ignored. Words are separated by one or more spaces or tabs.
 
 | Command | What it does |
 |---|---|
@@ -273,6 +280,9 @@ Script lines are read in order. Empty lines and lines starting with `#` are igno
 | `drag e2 e4` | Pointer down at the centre of `e2`, 10 equal movements to the centre of `e4`, pointer up there |
 | `drag-short e2` | Pointer down at the centre of `e2`, movement 3 points to the right, pointer up there |
 | `click-point 20 20` | Pointer down and up at this window position in points, measured from the top-left corner |
+| `pointer-down 20 20` | Pointer down at this window position |
+| `pointer-move 20 20` | Pointer moved to this window position, with the pointer still down |
+| `pointer-up 20 20` | Pointer up at this window position |
 | `button undo` | Activates a control as a mouse click would. Names: `undo`, `flip`, `new-game`, `computer`, `two-players`, `white`, `black`, `cancel`, `start`, `queen`, `rook`, `bishop`, `knight`. A disabled or hidden control does nothing |
 | `key cmd-z` | A key press. Names: `cmd-n`, `cmd-z`, `cmd-f`, `return`, `escape` |
 | `wait-computer` | If it is the computer's turn, calculate its move and make it now. Otherwise nothing |
@@ -285,7 +295,8 @@ Rules that make scripts repeatable:
 
 - The computer's move is made only by `wait-computer`, never between other commands. The 500 millisecond minimum does not apply.
 - Each command, including saving, is complete before the next command starts.
-- An unknown command or a wrong name writes `error at line N` to standard error and exits with code 1. Otherwise the exit code is 0.
+- An unknown command, a wrong name, a number that is not a whole number, or a line with too many or too few words writes `error at line N` to standard error and exits with code 1. Otherwise the exit code is 0.
+- Wrong arguments for `--script`, or a script file that cannot be read, write a message to standard error and exit with code 1.
 
 `state` writes `state at line N`, where N is the line number in the script, then these 11 lines, then one empty line:
 
