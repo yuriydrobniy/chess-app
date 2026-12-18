@@ -20,6 +20,43 @@ if grep -Eq '\.package\(|binaryTarget' Package.swift; then
   fail "external packages are not allowed"
 fi
 
+# ---- Structure (spec/kit/method/architecture.md, section 4) ----
+# check_part TARGET ALLOWED-IMPORT...: the target exists, imports only the allowed
+# modules, and uses no files, clock, threads, random numbers or environment.
+# Comment lines are skipped. The check reads only the source text.
+check_part() {
+  local target="$1" problems
+  shift
+  [ -d "Sources/$target" ] || fail "target $target is missing: Sources/$target does not exist"
+  grep -q "name: *\"$target\"" Package.swift || fail "Package.swift has no target $target"
+  problems="$(find "Sources/$target" -name '*.swift' -print0 | xargs -0 awk -v allowed=" $* " '
+    FNR == 1 { block = 0 }
+    {
+      line = $0
+      if (block) { if (line ~ /\*\//) { block = 0; sub(/.*\*\//, "", line) } else next }
+      if (line ~ /\/\*/ && line !~ /\*\//) { block = 1; sub(/\/\*.*/, "", line) }
+      gsub(/\/\*.*\*\//, "", line)
+      sub(/\/\/.*/, "", line)
+      if (line ~ /^[[:space:]]*(@[A-Za-z_]+[[:space:]]+)*import[[:space:]]/) {
+        m = line
+        sub(/^[[:space:]]*(@[A-Za-z_]+[[:space:]]+)*import[[:space:]]+/, "", m)
+        sub(/^(typealias|struct|class|enum|protocol|let|var|func)[[:space:]]+/, "", m)
+        sub(/[^A-Za-z0-9_].*/, "", m)
+        if (index(allowed, " " m " ") == 0) print FILENAME ":" FNR ": imports " m
+      }
+      if (match(line, /(^|[^A-Za-z0-9_])(FileManager|UserDefaults|DispatchQueue|Thread|Timer|ProcessInfo|NSApplication|SystemRandomNumberGenerator|arc4random[a-z_]*)([^A-Za-z0-9_]|$)|(^|[^A-Za-z0-9_])Task[[:space:]]*[.{(]|(^|[^A-Za-z0-9_])Date[[:space:]]*\([[:space:]]*\)|\.random[[:space:]]*\(/))
+        { word = substr(line, RSTART, RLENGTH); sub(/^[^A-Za-z.]/, "", word); print FILENAME ":" FNR ": uses " word }
+    }')"
+  if [ -n "$problems" ]; then
+    echo "$problems" | head -20 | sed 's/^/  /' >&2
+    fail "$target breaks the structure rules (spec/kit/method/architecture.md)"
+  fi
+}
+CORE="$(app_value structure.core 2>/dev/null)" || fail "spec/app/app.json has no structure.core"
+APPCORE="$(app_value structure.appCore 2>/dev/null)" || fail "spec/app/app.json has no structure.appCore"
+check_part "$CORE" Foundation
+check_part "$APPCORE" Foundation "$CORE"
+
 swift build -c release
 BIN="$(swift build -c release --show-bin-path)"
 [ -x "$BIN/$EXE" ] || fail "target $EXE was not built"

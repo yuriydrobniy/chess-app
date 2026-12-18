@@ -52,8 +52,9 @@ Done (2026-12-18):
 - The kit is general: all app values (name, platform, executable, bundle id, resources, text tools, data file name) are in `app/app.json`. The kit reads them with `plutil`. Text-tool tests are every `app/tests/<tool>/*.in`.
 - The general builder rules and "Finished means" moved from `SPEC.md` to `BUILDER.md`. `SPEC.md` keeps its section numbers, so references stay correct.
 - Checked: a copy of the reference build code with the new `spec/` passes all tests, pictures included. A broken expected file still fails.
+- Item 1 (structure), **required and checked** (owner's choice, 2026-12-18, although the lesson says "leave the inside free"): `kit/method/architecture.md` gives the general rules. `SPEC.md` section 8, Structure, maps them to chess: new library target `ChessAppCore` with one update function. `app.json` has `structure.core` and `structure.appCore`. The macOS `build.sh` checks their imports and a list of forbidden words (files, clock, threads, random numbers, environment), and skips comments. Tested with fake code. Both real builds now fail with "ChessAppCore is missing"; they need the refactor when the reference build is updated. Nobody has built the new structure yet, so the reference build update is the first real test of it.
 
-Still to do, in this order: item 1 (internal structure), item 8 (allowed libraries, from `app.json` or `SPEC.md`), item 3 (`texts.json`, `engine.json`), item 2 (rule IDs), the `kit/method/` documents, then the release (tag `v0.6`), the reference build update in place, and the empty-folder build.
+Still to do, in this order: item 8 (allowed libraries, from `app.json` or `SPEC.md`), item 3 (`texts.json`, `engine.json`), item 2 (rule IDs), the `kit/method/` documents, then the release (tag `v0.6`), the reference build update in place, and the empty-folder build.
 
 ## Next steps
 

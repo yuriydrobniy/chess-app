@@ -7,5 +7,6 @@
   "category": "public.app-category.board-games",
   "resources": ["design-values.json", "assets/pieces"],
   "tools": ["chess-tool"],
+  "structure": { "core": "ChessCore", "appCore": "ChessAppCore" },
   "dataFile": "game.json"
 }

@@ -195,11 +195,31 @@ Use exactly these texts. The first matching row applies.
 - SwiftUI for the interface. AppKit is allowed where SwiftUI cannot do something.
 - The app must build with `swift build -c release`. There is no Xcode project.
 
-| Target | Type | Content |
-|---|---|---|
-| `ChessCore` | library | Rules, notation and computer opponent. Imports only Foundation |
-| `LocalChess` | executable | The app |
-| `chess-tool` | executable | Text tool for the tests |
+### Structure
+
+The app has the five parts of `spec/kit/method/architecture.md`. Follow that file. `spec/kit/build.sh` checks the imports of `ChessCore` and `ChessAppCore`.
+
+| Part | Target | Type | Content |
+|---|---|---|---|
+| Core | `ChessCore` | library | Rules, notation and computer opponent. Imports only Foundation |
+| AppCore | `ChessAppCore` | library | All app state and the update function: selection, press and drag, cards, undo, flip, new game, status text, enabled controls, the control or square at a window point. Imports only Foundation and `ChessCore` |
+| Effects | in `LocalChess` | | Reading and writing `game.json`, reading `design-values.json` and the pieces, the computer calculation in the background with the 500 millisecond minimum |
+| UI | in `LocalChess` | | SwiftUI views, menus, keyboard, accessibility |
+| Tools | `chess-tool`, and `--snapshot` and `--script` in `LocalChess` | executable | Text tool for the tests, and the two test modes |
+
+Each target's code is in `Sources/<target>/`. `LocalChess` is the app's executable.
+
+The events and effects of `ChessAppCore` are at least these. You choose their names and exact form.
+
+| Events | Effects |
+|---|---|
+| Launch, with the saved game or none | Save the game |
+| Pointer down, moved and up, with a window position | Start the computer calculation for the current game, with a number |
+| Key press | |
+| Control action (the names of the script `button` command) | |
+| The computer's move is ready, with the number of its calculation | |
+
+`ChessAppCore` ignores a computer move whose number is not the current one (section 6, Computer).
 
 `spec/kit/build.sh` creates `build/Local Chess.app` and copies `design-values.json` and the folder `pieces/` (from `assets/pieces/`) into its `Contents/Resources` folder. The app reads both from there when it starts. **Do not copy the design values into the code.** If a file is missing, the app prints the file name to standard error and exits with code 1.
 
@@ -232,7 +252,7 @@ A missing moves field is the same as an empty one. A castling right in the FEN i
 
 ### Pictures
 
-`LocalChess --snapshot <game.json> <state> <output.png>` draws the window content without opening a window, saves it as a 2000 × 1440 pixel PNG (scale 2), and exits. It does not change the saved game, and the computer does not move. It uses the same views as the real app.
+`LocalChess --snapshot <game.json> <state> <output.png>` draws the window content without opening a window, saves it as a 2000 × 1440 pixel PNG (scale 2), and exits. It does not change the saved game, and the computer does not move. It makes the state with `ChessAppCore` and draws it with the same views as the real app.
 
 The picture must also contain the correct visible part of the move list. SwiftUI's `ImageRenderer` does not draw views that come from AppKit, and a scroll view can be one of them. If the list is empty in the picture, draw the window content with an off-screen `NSHostingView`, or lay out the visible rows yourself. Always use scale 2, whatever screen is connected.
 
@@ -251,7 +271,7 @@ If it is the computer's turn, the status is `Computer is thinking…`. If the ga
 
 `LocalChess --script <script.txt> <data-folder>` runs a test script without opening a window and exits. It uses `<data-folder>` instead of the real save folder. It starts like a normal launch, so it reads `game.json` there if the file exists.
 
-**Input must go through the app's own code.** Write all mouse, keyboard and button handling as one input layer: pointer down, pointer moved and pointer up with a position in window points, key presses, and control actions. The views translate real events into calls to this layer. Script mode calls the same layer. Do not write a second, simpler path for the tests.
+**Input must go through the app's own code.** The views turn real mouse, keyboard, menu and accessibility input into events of `ChessAppCore` (see Structure). Script mode sends the same events to the same update function. Its runner saves at once, and it holds the computer calculation until `wait-computer`. Do not write a second, simpler path for the tests.
 
 Script lines are read in order. Spaces at the start and the end of a line are ignored. Empty lines and lines starting with `#` are ignored. Words are separated by one or more spaces or tabs.
 

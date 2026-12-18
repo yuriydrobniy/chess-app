@@ -16,7 +16,8 @@ project/
     CHANGES.md         what changed in each version
     changes/           after an update: the exact changes since your last version
     app/               what to build: SPEC.md and the files it names
-    kit/               how to build and check: build.sh, run-tests.sh
+    kit/               how to build and check: build.sh, run-tests.sh,
+                       method/ (general rules for every app)
     LICENSE
   DECISIONS.md         you write this
   ...                  your code, as spec/app/SPEC.md says
@@ -37,8 +38,9 @@ project/
 3. Do not ask about things the package already decides. If something is missing, choose the simplest solution and write it in `DECISIONS.md`.
 4. The first line of `DECISIONS.md` is `Spec version: X`, the content of `spec/VERSION` you built for.
 5. If something in the package is wrong or impossible, stop and report it. Do not work around it.
-6. Do not control the screen, the mouse or the keyboard, and do not use computer use or Accessibility to operate apps. The tests in `spec/kit/run-tests.sh` replace this. A person does the final manual check.
-7. You are finished only when every point in section 4 is true.
+6. Give the app the structure in `spec/kit/method/architecture.md`. `spec/app/SPEC.md` names the targets. `spec/kit/build.sh` checks a part of it.
+7. Do not control the screen, the mouse or the keyboard, and do not use computer use or Accessibility to operate apps. The tests in `spec/kit/run-tests.sh` replace this. A person does the final manual check.
+8. You are finished only when every point in section 4 is true.
 
 ## 3. Updates
 
