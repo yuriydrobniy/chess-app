@@ -60,7 +60,10 @@ Done (2026-12-18):
 
 - Item 2 (rule IDs): 124 IDs in `SPEC.md` and `engine-rules.md`, added with a one-time script (bullet, numbered item or paragraph; tables belong to the paragraph before). Scripts name their rules in line 2; other tests in `app/tests/rules.tsv`; checklist steps in `(Rules: ...)`. `kit/check-rules.sh` (bash/awk) checks it: 124 rules, 17 in the honest `not-tested` line (hover, focus, pressed look, menus, accessibility, temporary file, speed, script argument errors, ...). `kit/method/rules.md` has the rules for IDs. Expected files changed only in `state at line N`.
 
-Still to do, in this order: the `kit/method/` documents for the lessons, then the release (tag `v0.6`), the reference build update in place, and the empty-folder build.
+- `kit/method/`: `README.md` (index), `maintaining.md` (change order, release steps, all method lessons in general words). The lessons in this file stay as the chess history.
+- The builder now reads about 7173 words (`SPEC.md`, `engine-rules.md`, `BUILDER.md`, `architecture.md`, `libraries.md`) instead of 4988 in 0.5.3. Watch in the empty-folder build whether the longer text causes mistakes.
+
+Still to do, in this order: the release (tag `v0.6`), the reference build update in place, and the empty-folder build.
 
 ## Next steps
 
