@@ -1,4 +1,5 @@
 # The New Game card does not change the current game until Start.
+# Rules: R-NEW-2 R-NEW-3 R-NEW-4 R-NEW-5 R-NEW-6 R-CARD-1 R-LOOK-6 R-KEY-1
 click f3
 key cmd-n
 state

@@ -1,4 +1,5 @@
 # After a restart in the computer's turn, the computer continues.
+# Rules: R-SAVE-6 R-SCRIPT-5
 state
 wait-computer
 state

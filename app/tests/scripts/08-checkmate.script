@@ -1,4 +1,5 @@
 # Two players: the game ends, nothing can be selected, undo continues the game.
+# Rules: R-CHESS-2 R-CHESS-4 R-MOVE-8 R-UNDO-1 R-UNDO-4 R-UNDO-5 R-BOARD-5 R-STATUS-1
 button two-players
 button start
 click f2

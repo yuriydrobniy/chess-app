@@ -1,4 +1,4 @@
-state at line 3
+state at line 4
 status: White to move
 board: rn1qkbnr/1Pppppp1/7p/8/8/8/1PPPPPPP/RNBQKBNR
 bottom: white
@@ -11,7 +11,7 @@ card: none
 buttons: undo=on flip=on new-game=on
 saved: two-players white false a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 h7h6
 
-state at line 8
+state at line 9
 status: White to move
 board: rn1qkbnr/1Pppppp1/7p/8/8/8/1PPPPPPP/RNBQKBNR
 bottom: white
@@ -24,7 +24,7 @@ card: none
 buttons: undo=on flip=on new-game=on
 saved: two-players white false a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 h7h6
 
-state at line 14
+state at line 15
 status: White to move
 board: rn1qkbnr/1Pppppp1/7p/8/8/8/1PPPPPPP/RNBQKBNR
 bottom: white
@@ -37,7 +37,7 @@ card: none
 buttons: undo=on flip=on new-game=on
 saved: two-players white false a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 h7h6
 
-state at line 20
+state at line 21
 status: White to move
 board: rn1qkbnr/1Pppppp1/7p/8/8/8/1PPPPPPP/RNBQKBNR
 bottom: black
@@ -50,7 +50,7 @@ card: none
 buttons: undo=on flip=on new-game=on
 saved: two-players white true a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 h7h6
 
-state at line 32
+state at line 33
 status: White to move
 board: rn1qkbnr/1Pppppp1/7p/8/8/8/1PPPPPPP/RNBQKBNR
 bottom: white
@@ -63,7 +63,7 @@ card: promotion
 buttons: undo=off flip=off new-game=off
 saved: two-players white false a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 h7h6
 
-state at line 36
+state at line 37
 status: White to move
 board: rn1qkbnr/1Pppppp1/7p/8/8/8/1PPPPPPP/RNBQKBNR
 bottom: white
@@ -76,7 +76,7 @@ card: none
 buttons: undo=on flip=on new-game=on
 saved: two-players white false a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 h7h6
 
-state at line 44
+state at line 45
 status: White to move
 board: rn1qkbnr/1Pppppp1/7p/8/8/8/1PPPPPPP/RNBQKBNR
 bottom: white
@@ -89,7 +89,7 @@ card: new-game opponent=computer side=white cancel=on
 buttons: undo=off flip=off new-game=off
 saved: two-players white false a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 h7h6
 
-state at line 49
+state at line 50
 status: White to move
 board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
 bottom: white

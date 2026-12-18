@@ -1,4 +1,5 @@
 # In a two-player game the saved humanSide is ignored and written as white.
+# Rules: R-SAVE-4 R-FLIP-1 R-SAVE-1
 state
 key cmd-f
 state

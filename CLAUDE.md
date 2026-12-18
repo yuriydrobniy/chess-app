@@ -58,7 +58,9 @@ Done (2026-12-18):
 
 - Item 3 (data files): `app/texts.json` (only the texts the spec already defined; no new accessibility labels, because of the lesson on chess polish) and `app/engine.json` (formulas stay in `engine-rules.md`, numbers by key). The app reads them at run time, like `design-values.json`; the kit also copies all resources to `build/Resources/` for the text tools. `SPEC.md` names texts by key, with the text of today next to it. The reference model and the cross-check read the same files. Checked: `regenerate --check` and the full cross-check (`best` included) give 0 differences; one changed number and one changed text make 15 expected files differ. The refactored copy reads both files and passes all tests; the archive is updated.
 
-Still to do, in this order: item 2 (rule IDs), the `kit/method/` documents, then the release (tag `v0.6`), the reference build update in place, and the empty-folder build.
+- Item 2 (rule IDs): 124 IDs in `SPEC.md` and `engine-rules.md`, added with a one-time script (bullet, numbered item or paragraph; tables belong to the paragraph before). Scripts name their rules in line 2; other tests in `app/tests/rules.tsv`; checklist steps in `(Rules: ...)`. `kit/check-rules.sh` (bash/awk) checks it: 124 rules, 17 in the honest `not-tested` line (hover, focus, pressed look, menus, accessibility, temporary file, speed, script argument errors, ...). `kit/method/rules.md` has the rules for IDs. Expected files changed only in `state at line N`.
+
+Still to do, in this order: the `kit/method/` documents for the lessons, then the release (tag `v0.6`), the reference build update in place, and the empty-folder build.
 
 ## Next steps
 
@@ -102,7 +104,8 @@ Follow this order for every behaviour or rule change:
 3. Add or change tests: inputs in `app/tests/chess-tool/*.in`, scripts in `app/tests/scripts/`.
 4. `node tools/regenerate.mjs`, then read every changed expected file and make sure the change is what the rule says.
 5. For chess results, also run `bash tools/crosscheck/run.sh` (second, independent implementation; `best` takes minutes).
-6. Raise `VERSION` and add an entry to `CHANGES.md`.
+6. Give a new rule the next free ID, and name it in a test (or in `not-tested`). Run `bash kit/check-rules.sh`.
+7. Raise `VERSION` and add an entry to `CHANGES.md` that names the changed rule IDs.
 
 Check a test really catches its bug: break the reference model on purpose (see `tools/README.md`) and confirm `kit/run-tests.sh` fails.
 

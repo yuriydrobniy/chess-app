@@ -10,15 +10,15 @@ This file defines the *result*. You may make the search faster in any way that n
 
 ## 1. General rules
 
-- Use whole numbers (integers) only.
-- `f` is the file: a = 0, b = 1, ... h = 7.
-- `r` is the rank **seen from the piece's own side**, from 0 to 7. For White, rank 1 is `r = 0`. For Black, rank 8 is `r = 0`.
-- `c = min(f, 7 - f) + min(r, 7 - r)`. It is 0 in a corner and 6 in the centre.
-- Moves are written as from-square, to-square and, for promotion, a letter: `e2e4`, `a7a8q`. Castling is the king's move: `e1g1`.
+- `R-EGEN-1` Use whole numbers (integers) only.
+- `R-EGEN-2` `f` is the file: a = 0, b = 1, ... h = 7.
+- `R-EGEN-3` `r` is the rank **seen from the piece's own side**, from 0 to 7. For White, rank 1 is `r = 0`. For Black, rank 8 is `r = 0`.
+- `R-EGEN-4` `c = min(f, 7 - f) + min(r, 7 - r)`. It is 0 in a corner and 6 in the centre.
+- `R-EGEN-5` Moves are written as from-square, to-square and, for promotion, a letter: `e2e4`, `a7a8q`. Castling is the king's move: `e1g1`.
 
 ## 2. Evaluation: how good is a position?
 
-Add the points of all White pieces and subtract the points of all Black pieces. Nothing else counts.
+`R-EVAL-1` Add the points of all White pieces and subtract the points of all Black pieces. Nothing else counts.
 
 | Piece | Points |
 |---|---|
@@ -29,55 +29,55 @@ Add the points of all White pieces and subtract the points of all Black pieces. 
 | Queen | `queen.base` + `queen.centreFactor` × c |
 | King | see below |
 
-`[r]` and `[f]` are the item with that number in a list, counted from 0.
+`R-EVAL-2` `[r]` and `[f]` are the item with that number in a list, counted from 0.
 
 **King**
 
-- If the **opponent** has at least one queen:
+- `R-EVAL-3` If the **opponent** has at least one queen:
   - r = 0: `king.withQueen.backRankByFile[f]`
   - r ≥ 1: −`king.withQueen.advancePenalty` × r
-- If the opponent has no queen: `king.withoutQueen.centreFactor` × c
+- `R-EVAL-4` If the opponent has no queen: `king.withoutQueen.centreFactor` × c
 
-`evaluation` is always from White's side. `evaluationForSideToMove` is the same number if White is to move, and its negative if Black is to move.
+`R-EVAL-5` `evaluation` is always from White's side. `evaluationForSideToMove` is the same number if White is to move, and its negative if Black is to move.
 
 ## 3. Search: value of a position
 
-`value(position, depth, ply)` is the score for the side to move. `ply` is the number of half-moves from the position where the computer must choose.
+`R-SEARCH-1` `value(position, depth, ply)` is the score for the side to move. `ply` is the number of half-moves from the position where the computer must choose.
 
 Do these steps in this order:
 
-1. No legal moves and the king is in check: return `-(mateScore - ply)`.
-2. No legal moves and the king is not in check: return `0`.
-3. The position is a draw by insufficient material, repetition or the 50-move rule, as defined in `SPEC.md` section 4: return `0`.
-4. If `depth > 0`: return the largest `-value(next, depth - 1, ply + 1)` over **all** legal moves.
-5. If `depth = 0`: start with `evaluationForSideToMove`. Then look only at legal moves that are a capture, an en passant capture or a promotion (all four promotion pieces). Return the largest of the starting number and every `-value(next, 0, ply + 1)`.
+1. `R-SEARCH-2` No legal moves and the king is in check: return `-(mateScore - ply)`.
+2. `R-SEARCH-3` No legal moves and the king is not in check: return `0`.
+3. `R-SEARCH-4` The position is a draw by insufficient material, repetition or the 50-move rule, as defined in `SPEC.md` section 4: return `0`.
+4. `R-SEARCH-5` If `depth > 0`: return the largest `-value(next, depth - 1, ply + 1)` over **all** legal moves.
+5. `R-SEARCH-6` If `depth = 0`: start with `evaluationForSideToMove`. Then look only at legal moves that are a capture, an en passant capture or a promotion (all four promotion pieces). Return the largest of the starting number and every `-value(next, 0, ply + 1)`.
 
 Notes:
 
-- Step 5 has no depth limit. It always ends, because captures and promotions run out.
-- Step 5 works the same way when the king is in check.
-- For repetition, count the real game positions **and** the positions on the current search path.
+- `R-SEARCH-7` Step 5 has no depth limit. It always ends, because captures and promotions run out.
+- `R-SEARCH-8` Step 5 works the same way when the king is in check.
+- `R-SEARCH-9` For repetition, count the real game positions **and** the positions on the current search path.
 
 ## 4. Choosing the move
 
-1. For every legal move, calculate `score = -value(next, searchDepth - 1, 1)`. This looks `searchDepth` half-moves ahead (3 today), plus captures and promotions.
-2. Choose the move with the highest score.
-3. If several moves have the same highest score, choose the one whose text comes first in alphabetical order. Example: `b1c3` comes before `g1f3`.
+1. `R-CHOOSE-1` For every legal move, calculate `score = -value(next, searchDepth - 1, 1)`. This looks `searchDepth` half-moves ahead (3 today), plus captures and promotions.
+2. `R-CHOOSE-2` Choose the move with the highest score.
+3. `R-CHOOSE-3` If several moves have the same highest score, choose the one whose text comes first in alphabetical order. Example: `b1c3` comes before `g1f3`.
 
 ## 5. Speed
 
-A plain search is too slow. Use alpha-beta pruning and try captures first.
+`R-SPEED-1` A plain search is too slow. Use alpha-beta pruning and try captures first.
 
-**Common mistake:** with alpha-beta, a move that only *looks* equal to the best move may really be worse. There are two safe ways to handle equal scores:
+`R-SPEED-2` **Common mistake:** with alpha-beta, a move that only *looks* equal to the best move may really be worse. There are two safe ways to handle equal scores:
 
-- Search the moves of the current position in alphabetical order and replace the best move only when the new score is **strictly higher**; or
-- use any order, but search each move with a window that starts one point below the best score.
+- `R-SPEED-3` Search the moves of the current position in alphabetical order and replace the best move only when the new score is **strictly higher**; or
+- `R-SPEED-4` use any order, but search each move with a window that starts one point below the best score.
 
-The order of moves deeper in the search does not matter.
+`R-SPEED-5` The order of moves deeper in the search does not matter.
 
-Do not use a transposition table, null-move pruning, late-move reductions or a time limit. They can change the result.
+`R-SPEED-6` Do not use a transposition table, null-move pruning, late-move reductions or a time limit. They can change the result.
 
-Build in release mode. Target: at most 2 seconds for a move on an Apple Silicon Mac.
+`R-SPEED-7` Build in release mode. Target: at most 2 seconds for a move on an Apple Silicon Mac.
 
 ## 6. Worked examples
 

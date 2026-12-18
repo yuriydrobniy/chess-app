@@ -1,4 +1,5 @@
 # Against the computer as White.
+# Rules: R-MOVE-1 R-UNDO-2 R-COMP-3 R-COMP-4 R-STRUCT-4 R-SCRIPT-5 R-SAVE-6 R-CHOOSE-1 R-STATUS-1
 button start
 click e2
 click e4

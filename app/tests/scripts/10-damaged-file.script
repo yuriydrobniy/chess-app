@@ -1,4 +1,5 @@
 # A saved game with an illegal move is damaged: behave like the first launch.
+# Rules: R-SAVE-7 R-NEW-1
 state
 key escape
 state

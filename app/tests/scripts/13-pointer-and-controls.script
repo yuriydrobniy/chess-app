@@ -1,4 +1,5 @@
 # Pointer rules (SPEC.md section 6, Moving, Controls) and script line format (section 8).
+# Rules: R-MOVE-4 R-MOVE-7 R-CTRL-1 R-FLIP-1 R-SCRIPT-3 R-SCRIPT-7
 # Spaces at the start of a line and a tab between words are allowed.
    state
 # A short press on e2 that ends on e3 after 3 points is a click on e2, not a move to e3.

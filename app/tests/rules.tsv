@@ -1,0 +1,18 @@
+# The rules that each test checks, for tests that cannot hold a comment.
+# Scripts list their rules in their second line: "# Rules: ...". CHECKLIST.md lists them per step.
+chess-tool/perft	R-CHESS-1 R-TOOL-1 R-TOOL-4
+chess-tool/eval	R-EVAL-1 R-EVAL-2 R-EVAL-3 R-EVAL-4 R-EVAL-5 R-EGEN-1 R-EGEN-2 R-EGEN-3 R-EGEN-4
+chess-tool/play	R-CHESS-1 R-CHESS-2 R-CHESS-3 R-CHESS-4 R-TOOL-3
+chess-tool/errors	R-TOOL-2 R-TOOL-3
+chess-tool/best	R-SEARCH-1 R-SEARCH-2 R-SEARCH-3 R-SEARCH-4 R-SEARCH-5 R-SEARCH-6 R-SEARCH-7 R-SEARCH-8 R-SEARCH-9 R-CHOOSE-1 R-CHOOSE-2 R-CHOOSE-3 R-SPEED-2 R-SPEED-3 R-SPEED-4 R-SPEED-5 R-SPEED-6 R-EGEN-5 R-CHESS-3
+pictures/01-start	R-LOOK-2 R-LOOK-3 R-BOARD-1 R-BOARD-2 R-BOARD-3 R-BOARD-7 R-PANEL-1 R-PANEL-3 R-SNAP-1
+pictures/02-selected	R-BOARD-6 R-SNAP-3
+pictures/03-new-game	R-CARD-1 R-LOOK-6 R-SNAP-1
+pictures/04-promotion	R-PROMO-1 R-SNAP-1
+pictures/05-check	R-BOARD-5
+pictures/06-checkmate	R-BOARD-5 R-STATUS-1
+pictures/07-black-side	R-BOARD-2 R-BOARD-7
+pictures/08-thinking	R-SNAP-4
+pictures/09-long-draw	R-PANEL-2 R-SNAP-2
+kit/build.sh	R-BASE-1 R-TECH-1 R-TECH-2 R-TECH-4 R-STRUCT-1 R-STRUCT-2 R-STRUCT-5 R-STRUCT-6 R-LIB-1
+not-tested	R-SCOPE-1 R-SCOPE-2 R-BASE-2 R-LOOK-4 R-LOOK-5 R-LOOK-7 R-LOOK-8 R-CTRL-2 R-KEY-2 R-A11Y-1 R-SAVE-2 R-SCRIPT-2 R-SCRIPT-8 R-SPEED-1 R-SPEED-7 R-STRUCT-3 R-TECH-3

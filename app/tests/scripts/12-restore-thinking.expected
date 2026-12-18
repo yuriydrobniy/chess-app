@@ -1,4 +1,4 @@
-state at line 2
+state at line 3
 status: Computer is thinking…
 board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
 bottom: black
@@ -11,7 +11,7 @@ card: none
 buttons: undo=off flip=on new-game=on
 saved: computer black true
 
-state at line 4
+state at line 5
 status: Black to move
 board: rnbqkbnr/pppppppp/8/8/8/2N5/PPPPPPPP/R1BQKBNR
 bottom: black

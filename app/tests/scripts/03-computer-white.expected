@@ -1,4 +1,4 @@
-state at line 5
+state at line 6
 status: Computer is thinking…
 board: rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR
 bottom: white
@@ -11,7 +11,7 @@ card: none
 buttons: undo=on flip=on new-game=on
 saved: computer white false e2e4
 
-state at line 7
+state at line 8
 status: Computer is thinking…
 board: rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR
 bottom: white
@@ -24,7 +24,7 @@ card: none
 buttons: undo=on flip=on new-game=on
 saved: computer white false e2e4
 
-state at line 9
+state at line 10
 status: White to move
 board: rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR
 bottom: white
@@ -37,7 +37,7 @@ card: none
 buttons: undo=on flip=on new-game=on
 saved: computer white false e2e4 d7d5
 
-state at line 12
+state at line 13
 status: White to move
 board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
 bottom: white
@@ -50,7 +50,7 @@ card: none
 buttons: undo=off flip=on new-game=on
 saved: computer white false
 
-state at line 17
+state at line 18
 status: White to move
 board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
 bottom: white
@@ -63,7 +63,7 @@ card: none
 buttons: undo=off flip=on new-game=on
 saved: computer white false
 
-state at line 19
+state at line 20
 status: White to move
 board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
 bottom: white
@@ -76,7 +76,7 @@ card: none
 buttons: undo=off flip=on new-game=on
 saved: computer white false
 
-state at line 24
+state at line 25
 status: White to move
 board: r1bqkbnr/pppppppp/2n5/8/8/5N2/PPPPPPPP/RNBQKB1R
 bottom: white

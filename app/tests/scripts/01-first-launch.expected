@@ -1,4 +1,4 @@
-state at line 2
+state at line 3
 status: White to move
 board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
 bottom: white
@@ -11,7 +11,7 @@ card: new-game opponent=computer side=white cancel=off
 buttons: undo=off flip=off new-game=off
 saved: none
 
-state at line 6
+state at line 7
 status: White to move
 board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
 bottom: white
@@ -24,7 +24,7 @@ card: new-game opponent=computer side=white cancel=off
 buttons: undo=off flip=off new-game=off
 saved: none
 
-state at line 10
+state at line 11
 status: White to move
 board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
 bottom: white
@@ -37,7 +37,7 @@ card: none
 buttons: undo=off flip=on new-game=on
 saved: two-players white false
 
-state at line 13
+state at line 14
 status: White to move
 board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
 bottom: white
@@ -50,7 +50,7 @@ card: none
 buttons: undo=off flip=on new-game=on
 saved: two-players white false
 
-state at line 18
+state at line 19
 status: White to move
 board: rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR
 bottom: white
@@ -63,7 +63,7 @@ card: none
 buttons: undo=on flip=on new-game=on
 saved: two-players white false e2e4 e7e5
 
-state at line 24
+state at line 25
 status: White to move
 board: r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR
 bottom: white
@@ -76,7 +76,7 @@ card: none
 buttons: undo=on flip=on new-game=on
 saved: two-players white false e2e4 e7e5 d1h5 b8c6
 
-state at line 27
+state at line 28
 status: Black to move
 board: rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR
 bottom: white
@@ -89,7 +89,7 @@ card: none
 buttons: undo=on flip=on new-game=on
 saved: two-players white false e2e4 e7e5 d1h5
 
-state at line 29
+state at line 30
 status: Black to move
 board: rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR
 bottom: white

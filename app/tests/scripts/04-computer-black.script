@@ -1,4 +1,5 @@
 # Against the computer as Black. The computer moves first.
+# Rules: R-NEW-7 R-UNDO-2 R-FLIP-1 R-BOARD-2 R-SAVE-5 R-SCRIPT-5
 button black
 button start
 state

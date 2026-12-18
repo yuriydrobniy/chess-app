@@ -1,4 +1,5 @@
 # Promotion by drag and by click. Cancel by Escape and by a click outside the card.
+# Rules: R-MOVE-7 R-PROMO-1 R-LOOK-6 R-KEY-1 R-CHESS-4 R-SAVE-1
 state
 drag b7 a8
 state

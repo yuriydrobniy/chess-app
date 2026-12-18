@@ -1,4 +1,5 @@
 # First launch: the New Game card is open and Cancel is disabled.
+# Rules: R-NEW-1 R-NEW-3 R-NEW-4 R-NEW-5 R-NEW-7 R-SAVE-3 R-KEY-1 R-UNDO-3 R-MOVE-1 R-MOVE-2 R-MOVE-3 R-UNDO-1 R-BOARD-4 R-CHESS-4 R-STATUS-1 R-SAVE-1 R-SAVE-6 R-SCRIPT-9 R-SCRIPT-1 R-SCRIPT-6
 state
 key escape
 button cancel

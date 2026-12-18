@@ -1,4 +1,5 @@
 # A short movement is a click. A drag to an illegal square puts the piece back.
+# Rules: R-MOVE-2 R-MOVE-3 R-MOVE-4 R-MOVE-5 R-SCRIPT-4
 button two-players
 button start
 drag-short e2

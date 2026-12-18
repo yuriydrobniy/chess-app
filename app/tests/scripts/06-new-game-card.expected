@@ -1,4 +1,4 @@
-state at line 4
+state at line 5
 status: White to move
 board: r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R
 bottom: white
@@ -11,7 +11,7 @@ card: new-game opponent=computer side=white cancel=on
 buttons: undo=off flip=off new-game=off
 saved: computer white false e2e4 e7e5 g1f3 b8c6 f1c4 g8f6
 
-state at line 9
+state at line 10
 status: White to move
 board: r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R
 bottom: white
@@ -24,7 +24,7 @@ card: new-game opponent=two-players side=white cancel=on
 buttons: undo=off flip=off new-game=off
 saved: computer white false e2e4 e7e5 g1f3 b8c6 f1c4 g8f6
 
-state at line 12
+state at line 13
 status: White to move
 board: r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R
 bottom: white
@@ -37,7 +37,7 @@ card: none
 buttons: undo=on flip=on new-game=on
 saved: computer white false e2e4 e7e5 g1f3 b8c6 f1c4 g8f6
 
-state at line 14
+state at line 15
 status: White to move
 board: r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R
 bottom: white
@@ -50,7 +50,7 @@ card: new-game opponent=computer side=white cancel=on
 buttons: undo=off flip=off new-game=off
 saved: computer white false e2e4 e7e5 g1f3 b8c6 f1c4 g8f6
 
-state at line 22
+state at line 23
 status: Computer is thinking…
 board: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR
 bottom: black

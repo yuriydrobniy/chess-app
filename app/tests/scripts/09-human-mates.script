@@ -1,4 +1,5 @@
 # Against the computer: the human's move ends the game, so undo takes back one half-move.
+# Rules: R-UNDO-2 R-CHESS-2 R-STATUS-1
 click h5
 click f7
 state

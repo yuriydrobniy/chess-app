@@ -1,4 +1,5 @@
 # The computer moves while the New Game card is open.
+# Rules: R-COMP-4 R-COMP-5 R-STRUCT-4 R-NEW-4 R-MOVE-6
 key cmd-n
 state
 wait-computer

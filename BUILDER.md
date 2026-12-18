@@ -36,7 +36,7 @@ project/
 1. Do not change anything in `spec/`.
 2. Do not add features, texts or settings that are not in the specification.
 3. Use no library that `spec/app/app.json` does not list under `libraries`. Use the exact version from that list. `spec/kit/build.sh` checks it.
-4. Do not ask about things the package already decides. If something is missing, choose the simplest solution and write it in `DECISIONS.md`.
+4. Do not ask about things the package already decides. If something is missing, choose the simplest solution and write it in `DECISIONS.md`. Name the rule ID it belongs to, if there is one.
 5. The first line of `DECISIONS.md` is `Spec version: X`, the content of `spec/VERSION` you built for.
 6. If something in the package is wrong or impossible, stop and report it. Do not work around it.
 7. Give the app the structure in `spec/kit/method/architecture.md`. `spec/app/SPEC.md` names the targets. `spec/kit/build.sh` checks a part of it.
@@ -45,7 +45,7 @@ project/
 
 ## 3. Updates
 
-When the package is updated, the person gives you a prompt that names the old and the new version. Read `spec/CHANGES.md` for every version after the old one. If `spec/changes/` has a `.diff` file, it shows every changed line. Change the existing code; do not start again from nothing.
+When the package is updated, the person gives you a prompt that names the old and the new version. Read `spec/CHANGES.md` for every version after the old one. It names the IDs of the changed rules, for example `R-UNDO-2`; find each ID in `spec/app/`. If `spec/changes/` has a `.diff` file, it shows every changed line. Change the existing code; do not start again from nothing.
 
 ## 4. Finished means
 

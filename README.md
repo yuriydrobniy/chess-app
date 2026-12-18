@@ -92,7 +92,7 @@ The script replaces only `spec/` in the project folder. It does not change your 
 | `app/tests/` | Inputs and expected results for the tests, and 13 behaviour scripts |
 | `app/design/` | Reference pictures of the 9 screen states |
 | `app/CHECKLIST.md` | Manual check for a person |
-| `kit/` | How to build and check: `install.sh`, `build.sh`, `run-tests.sh`, `make-pictures.sh`, and `method/` with the general rules, for example the app structure and the allowed libraries. The same in every app repository |
+| `kit/` | How to build and check: `install.sh`, `build.sh`, `run-tests.sh`, `make-pictures.sh`, `check-rules.sh`, and `method/` with the general rules, for example the app structure, the allowed libraries and the rule IDs. The same in every app repository |
 | `tools/` | Tools to change the package: a reference model, a second engine for cross-checks, test generators. See `tools/README.md`. Not needed to build the app |
 | `VERSION`, `CHANGES.md` | The package version and the changes in each version |
 | `LICENSE` | The license (see below) |
