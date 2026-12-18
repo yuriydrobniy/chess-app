@@ -1,49 +1,30 @@
 # Local Chess for macOS: specification
 
-Version 0.5.3, 16 December 2026.
+This file describes the app. `spec/BUILDER.md` describes how you work: read it first. The package version is in `spec/VERSION`.
 
-**You are the coding agent. Build the complete app from this package. You write all the app's source code.**
+## 1. The app files
 
-## 1. The package
+Paths in this file are relative to `spec/app/`, unless they belong to your work in the project folder (`Package.swift`, `Sources/`, `build/`, `test-output/`).
 
-The package is in a folder named `spec` inside the project folder. Your work goes in the project folder itself:
-
-```text
-project/
-  spec/          the package, read-only for you
-  Package.swift  you write this
-  Sources/       you write this
-  DECISIONS.md   you write this
-  build/         created by spec/build.sh
-```
-
-Paths in this specification are relative to `spec/`, unless they belong to your work (`Package.swift`, `Sources/`, `build/`, `test-output/`).
-
-| File | What it defines | Status |
-|---|---|---|
-| `SPEC.md` | Features, behaviour, texts, technical rules | ready for review |
-| `engine-rules.md` | How the computer chooses its move | ready for review |
-| `design-values.json` | Every position, size, colour and font size | ready for review |
-| `pieces/` | 12 piece images, 240 × 240 pixels, transparent | ready for review |
-| `test-data/` | Inputs and expected results for the tests | ready |
-| `build.sh` | Builds `build/Local Chess.app` in the project folder | ready |
-| `run-tests.sh`, `tools/` | Check the built app | ready |
-| `design/` | Reference pictures of each screen state | ready |
-| `CHECKLIST.md` | Short manual check for a person, not for you | ready |
-| `VERSION`, `CHANGES.md` | Package version and what changed in each version | ready |
-| `update-project.sh`, `make-pictures.sh` | For the person who manages the package, not for you | ready |
+| File | What it defines |
+|---|---|
+| `SPEC.md` | Features, behaviour, texts, technical rules |
+| `engine-rules.md` | How the computer chooses its move |
+| `design-values.json` | Every position, size, colour and font size |
+| `app.json` | Name, platform, targets and resources, for the kit scripts |
+| `assets/pieces/` | 12 piece images, 240 × 240 pixels, transparent |
+| `tests/` | Inputs and expected results: `chess-tool/` for `chess-tool`, `scripts/` for script mode, `pictures/` for the picture test |
+| `design/` | Reference pictures of each screen state |
+| `CHECKLIST.md` | Short manual check for a person, not for you |
 
 If two files disagree, this order decides: `SPEC.md`, `engine-rules.md`, `design-values.json`, `design/`.
 
-## 2. Rules for the agent
+## 2. Rules for this app
 
-1. Do not change anything in `spec/`. Write your code in `Sources/` and create `Package.swift` in the project folder.
-2. Use only Swift and the frameworks included in macOS. No external packages, no downloaded code, no web view.
-3. Do not add features, texts, animations, sounds or settings that are not in this specification.
-4. Do not ask about things this package already decides. If something is missing, choose the simplest solution and write it in `DECISIONS.md`. Its first line is `Spec version: X`, the content of `spec/VERSION` you built for.
-5. If something in the package is wrong or impossible, stop and report it. Do not work around it.
-6. Do not control the screen, the mouse or the keyboard, and do not use computer use or Accessibility to operate apps. The tests in `run-tests.sh` replace this. A person does the final manual check.
-7. You are finished only when every point in section 9 is true.
+The general rules are in `spec/BUILDER.md`. In addition:
+
+1. Use only Swift and the frameworks included in macOS. No external packages, no downloaded code, no web view.
+2. Do not add features, texts, animations, sounds or settings that are not in this specification.
 
 ## 3. What the app does
 
@@ -220,7 +201,7 @@ Use exactly these texts. The first matching row applies.
 | `LocalChess` | executable | The app |
 | `chess-tool` | executable | Text tool for the tests |
 
-`spec/build.sh` creates `build/Local Chess.app` and copies `design-values.json` and `pieces/` into its `Contents/Resources` folder. The app reads both from there when it starts. **Do not copy the design values into the code.** If a file is missing, the app prints the file name to standard error and exits with code 1.
+`spec/kit/build.sh` creates `build/Local Chess.app` and copies `design-values.json` and the folder `pieces/` (from `assets/pieces/`) into its `Contents/Resources` folder. The app reads both from there when it starts. **Do not copy the design values into the code.** If a file is missing, the app prints the file name to standard error and exits with code 1.
 
 The bundle identifier is `local.chess.app`. Piece images are named `wK.png`, `wQ.png`, `wR.png`, `wB.png`, `wN.png`, `wP.png` and the same with `b`.
 
@@ -330,9 +311,7 @@ saved: two-players white false e2e4 e7e5
 
 ## 9. Finished means
 
-1. `bash spec/build.sh` ends with `BUILD OK`.
-2. `bash spec/run-tests.sh` ends with `ALL TESTS OK`. It also runs the scripts in `test-data/scripts/`. The picture test does not notice very small differences, so also look at the pictures in `test-output/` yourself.
-3. You did not control the screen. A person does the checks in `CHECKLIST.md`.
-4. `DECISIONS.md` lists every decision you made that this package does not define. If there are none, it says so.
+The general points are in `spec/BUILDER.md`. For this app, also:
 
-Final report, at most 10 lines: result of each point, the location of the app, and what you could not check.
+1. `bash spec/kit/run-tests.sh` also runs the scripts in `tests/scripts/` and compares the pictures in `design/`.
+2. The picture test does not notice very small differences, so also look at the pictures in `test-output/` yourself.

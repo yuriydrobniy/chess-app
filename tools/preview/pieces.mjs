@@ -1,6 +1,6 @@
 // Redraws the 12 piece images. Needs the npm package sharp (npm install sharp).
 import sharp from 'sharp';import fs from 'fs';import path from 'path';import {fileURLToPath} from 'url';
-const O=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../pieces')+'/';fs.mkdirSync(O,{recursive:true});
+const O=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../app/assets/pieces')+'/';fs.mkdirSync(O,{recursive:true});
 const base='<rect x="22" y="80" width="56" height="11" rx="4"/>',low='<path d="M35 64H65L71 80H29Z"/>';
 const S={P:'<path d="M43 46H57C57 60 67 68 69 80H31C33 68 43 60 43 46Z"/><rect x="35" y="44" width="30" height="7" rx="3.5"/><circle cx="50" cy="31" r="14"/>'+base,
 R:'<path d="M34 42H66L70 80H30Z"/><path d="M26 18H38V26H45V18H55V26H62V18H74V36L67 44H33L26 36Z"/>'+base,

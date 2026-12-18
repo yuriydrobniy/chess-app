@@ -4,7 +4,7 @@ This repository does not contain an app. It contains everything an AI coding age
 
 Give this package to any AI coding agent on any Mac. The agent writes all the source code. Every build gives almost the same app: the same rules, features, texts and computer moves, and nearly the same look. The code inside can be different.
 
-**Version 0.5.3.** The first complete version: the specification, the reference pictures and all tests.
+**Version 0.6 (in progress).** The repository has a new layout: `app/` (what to build), `kit/` (how to build and check) and `tools/` (tools to change the package).
 
 ## The app
 
@@ -35,17 +35,17 @@ The computer opponent uses a fixed algorithm (`engine-rules.md`). The same posit
 2. Copy the package into a new, empty project folder. The script puts it in `spec/` inside that folder:
 
    ```bash
-   bash chess-app/update-project.sh ~/Projects/local-chess
+   bash chess-app/kit/install.sh ~/Projects/local-chess
    ```
 
 3. Open your AI agent in `~/Projects/local-chess`.
 4. Give the agent the prompt that the script printed:
 
    ```text
-   Read spec/SPEC.md and build the app exactly as specified.
+   Read spec/BUILDER.md and build the app exactly as specified.
    ```
 
-The agent builds the app with `bash spec/build.sh`. It checks the app with `bash spec/run-tests.sh`. The app is `build/Local Chess.app` in the project folder.
+The agent builds the app with `bash spec/kit/build.sh`. It checks the app with `bash spec/kit/run-tests.sh`. The app is `build/Local Chess.app` in the project folder.
 
 The agent writes its own choices in `DECISIONS.md`. The first line of that file is the spec version that the agent built for.
 
@@ -53,7 +53,7 @@ The agent writes its own choices in `DECISIONS.md`. The first line of that file 
 
 The tests check the chess rules, the computer moves and the reactions of the app. They do not check real mouse and keyboard events or the look on a real screen. A person does that part.
 
-Follow `CHECKLIST.md` after the tests pass. It takes about 5 minutes.
+Follow `app/CHECKLIST.md` after the tests pass. It takes about 5 minutes.
 
 **Do not let the agent control the screen, the mouse or the keyboard.** The agent does not need computer use. The script mode of the app (`--script`) does those tests without the screen.
 
@@ -70,35 +70,36 @@ When a new version of this package is available:
 2. Run the same command as before:
 
    ```bash
-   bash chess-app/update-project.sh ~/Projects/local-chess
+   bash chess-app/kit/install.sh ~/Projects/local-chess
    ```
 
 3. Give the agent the prompt that the script printed.
 
-The script replaces only `spec/` in the project folder. It does not change your code. The agent reads `CHANGES.md` and applies every change after the version in `DECISIONS.md`.
+The script replaces only `spec/` in the project folder. It does not change your code. The agent reads `CHANGES.md` and applies every change after the version in `DECISIONS.md`. If you cloned the repository with git, the script also gives the agent the exact changes as a file.
 
 ## Contents
 
 | Path | What it is |
 |---|---|
-| `SPEC.md` | The main specification: features, behaviour, texts, technical rules. Start here |
-| `engine-rules.md` | How the computer chooses its move |
-| `design-values.json` | Every position, size, colour and font size |
-| `pieces/` | 12 original piece images |
-| `test-data/` | Inputs and expected results for the tests, and 13 behaviour scripts |
-| `build.sh` | Builds the app |
-| `run-tests.sh`, `tools/` | Check the built app |
-| `design/` | Reference pictures of the 9 screen states |
-| `make-pictures.sh` | Makes the reference pictures from an accepted build |
-| `CHECKLIST.md` | Manual check for a person |
+| `BUILDER.md` | For the AI agent: how it works, the rules, when it is finished. Start here |
+| `app/SPEC.md` | The main specification: features, behaviour, texts, technical rules |
+| `app/engine-rules.md` | How the computer chooses its move |
+| `app/design-values.json` | Every position, size, colour and font size |
+| `app/app.json` | App name, platform, targets and resources, for the kit scripts |
+| `app/assets/pieces/` | 12 original piece images |
+| `app/tests/` | Inputs and expected results for the tests, and 13 behaviour scripts |
+| `app/design/` | Reference pictures of the 9 screen states |
+| `app/CHECKLIST.md` | Manual check for a person |
+| `kit/` | How to build and check: `install.sh`, `build.sh`, `run-tests.sh`, `make-pictures.sh`. The same in every app repository |
+| `tools/` | Tools to change the package: a reference model, a second engine for cross-checks, test generators. See `tools/README.md`. Not needed to build the app |
 | `VERSION`, `CHANGES.md` | The package version and the changes in each version |
-| `update-project.sh` | Copies the package into a project folder |
 | `LICENSE` | The license (see below) |
-| `maintainer/` | Tools to change the package: a reference model, a second engine for cross-checks, test generators. See `maintainer/README.md`. Not needed to build the app |
+
+`kit/install.sh` copies `BUILDER.md`, `app/`, `kit/`, `VERSION`, `CHANGES.md` and `LICENSE` into the project's `spec/` folder.
 
 ## Change the specification
 
-Every change to a rule also changes the reference model and the tests. Then the expected results are made again and checked against a second, independent engine. `maintainer/README.md` describes the tools. They need Node.js 18 or newer, and Python 3 for the cross-check.
+Every change to a rule also changes the reference model and the tests. Then the expected results are made again and checked against a second, independent engine. `tools/README.md` describes the tools. They need Node.js 18 or newer, and Python 3 for the cross-check.
 
 ## License
 

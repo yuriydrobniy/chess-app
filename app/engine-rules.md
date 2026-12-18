@@ -1,6 +1,6 @@
 # Computer opponent: exact rules
 
-Version 0.3, 9 December 2026. Used together with `SPEC.md`.
+Used together with `SPEC.md`.
 
 The computer has one level. It uses no randomness, no clock and no opening book. **The same game must give the same computer move on every Mac.**
 

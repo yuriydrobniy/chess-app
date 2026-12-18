@@ -1,0 +1,11 @@
+{
+  "name": "Local Chess",
+  "platform": "macos-swift",
+  "minimumSystem": "14.0",
+  "executable": "LocalChess",
+  "bundleId": "local.chess.app",
+  "category": "public.app-category.board-games",
+  "resources": ["design-values.json", "assets/pieces"],
+  "tools": ["chess-tool"],
+  "dataFile": "game.json"
+}

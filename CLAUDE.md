@@ -2,7 +2,7 @@
 
 This folder is a **specification package**. It is not an app. You are its **maintainer**: you change the spec, the test data and the tools. Another agent, the **builder**, gets a copy of this package as `spec/` in an empty project folder and builds the app from it.
 
-This file is for you only. Until 0.6, `update-project.sh` also leaves out `maintainer/`. From 0.6, the maintainer tools are shared (see "Planned for 0.6"); only this file stays private.
+This file is for you only. `kit/install.sh` copies only `BUILDER.md`, `app/`, `kit/`, `VERSION`, `CHANGES.md` and `LICENSE` to the builder. The maintainer tools in `tools/` are in the public repository, but the builder does not get them.
 
 ## Goal
 
@@ -19,22 +19,22 @@ The structure must be a **reusable project architecture**, not a package for man
 - Fixed window 1000 × 720, no animations, no sounds. The owner accepted these choices.
 - Ready-made tests and scripts are part of the package. Agents write all app code.
 - **Agents must never control the screen, mouse or keyboard.** Script mode (`--script`) tests behaviour; the owner does `CHECKLIST.md` by hand. The owner prefers safe, limited access in general.
-- Updates must be one command: `bash <package>/update-project.sh <project-folder>`. `VERSION` and `CHANGES.md` tell the builder what changed. The builder writes `Spec version: X` as the first line of `DECISIONS.md`.
+- Updates must be one command: `bash <repository>/kit/install.sh <project-folder>`. `VERSION` and `CHANGES.md` tell the builder what changed. The builder writes `Spec version: X` as the first line of `DECISIONS.md`.
 - The architecture must be **reusable for other projects**: one repository per app, same structure in each (decided 2026-12-14).
 - **No separate template repository (app-kit).** The shared parts live in `kit/` inside each app repository. A new app starts with a copy of `kit/`. Make app-kit only when several apps are maintained and kit fixes are copied often (decided 2026-12-14).
 - **Tools may use libraries and any language.** Each tool states its own needs in its standard file (`package.json`, `requirements.txt`, ...). The spec stays language-neutral; nothing in it requires JS. The builder needs these tools only to change the spec, not to build the app. Scripts the builder runs (install, build, tests) use only tools that macOS includes.
-- **License: PolyForm Noncommercial 1.0.0** for the whole repository, also for apps built from it (decided 2026-12-14). The repository is public. The owner plans a store later and will sell commercial licenses (dual licensing). `LICENSE` starts with the `Required Notice:` line; keep that line and the official text unchanged. `update-project.sh` copies `LICENSE` into the builder's `spec/`. Accept outside contributions only if the contributor agrees to any license, also a commercial one. A change to a less strict license is possible later; a stricter one is not possible for copies already given.
+- **License: PolyForm Noncommercial 1.0.0** for the whole repository, also for apps built from it (decided 2026-12-14). The repository is public. The owner plans a store later and will sell commercial licenses (dual licensing). `LICENSE` starts with the `Required Notice:` line; keep that line and the official text unchanged. `kit/install.sh` copies `LICENSE` into the builder's `spec/`. Accept outside contributions only if the contributor agrees to any license, also a commercial one. A change to a less strict license is possible later; a stricter one is not possible for copies already given.
 - Write plain, simple English in all shared files.
 
-## Current state (package version 0.5.3, complete)
+## Current state (last release 0.5.3; 0.6 in progress)
 
 | Part | State |
 |---|---|
-| `SPEC.md`, `engine-rules.md`, `design-values.json` | Ready. All 25 decisions of the first build (0.3) and the 11 of the 0.5 update (0.5.3) are rules now |
-| `pieces/` | Ready, original images |
-| `test-data/` | 232 chess-tool tests and 13 behaviour scripts, all checked with the reference model |
-| `design/` | Ready. 9 pictures from the reference build, approved by the owner on 2026-12-16 |
-| All scripts and `tools/compare-images.swift` | Work on a real Mac (2026-12-16). The picture test finds real differences (more than 2000 cells between two different pictures) |
+| `app/SPEC.md`, `app/engine-rules.md`, `app/design-values.json` | Ready. All 25 decisions of the first build (0.3) and the 11 of the 0.5 update (0.5.3) are rules now |
+| `app/assets/pieces/` | Ready, original images |
+| `app/tests/` | 232 chess-tool tests and 13 behaviour scripts, all checked with the reference model |
+| `app/design/` | Ready. 9 pictures from the reference build, approved by the owner on 2026-12-16 |
+| All scripts and `kit/platform/macos-swift/compare-images.swift` | Work on a real Mac (2026-12-16). The picture test finds real differences (more than 2000 cells between two different pictures) |
 
 **Reference build:** `/Users/ded/Work/1sandbox/chess-app-reference`. No git, by the owner's choice. Backup of the 0.2 state: `/Users/ded/Work/1sandbox/chess-app-reference-0.2-backup.tar.gz`. A builder session updated it from 0.2 to 0.5 on 2026-12-14. The owner did `CHECKLIST.md` on 2026-12-16 with the 0.5 code: all OK. It has package 0.5.3 now. The builder added the `pointer-*` script commands on 2026-12-16; all tests pass, pictures included, and `DECISIONS.md` lists no decisions. The old 0.2 package files are in `old-package-files-20261214-141203/` there; the owner can delete them.
 
@@ -43,6 +43,17 @@ The structure must be a **reusable project architecture**, not a package for man
 - **Title bar:** the reference build forces dark appearance, the new build forces light (`NSAppearance(named: .aqua)`). The spec says only "looks the same in light and dark mode". Add one sentence ("dark title bar") when the spec is changed anyway.
 
 The owner's saved game from 2026-12-09 is at `~/Library/Application Support/LocalChess/game.json.before-check`. The owner kept the new game from the manual check (2026-12-16). Before the next manual check, rename the current `game.json` the same way. Both builds use the same saved-game file.
+
+## Progress of 0.6
+
+Done (2026-12-18):
+- Git tags `v0.5`, `v0.5.1`, `v0.5.2`, `v0.5.3` on the last commit of each version. They are local only; push them with the next push.
+- Plan item 5 (layout) and item 6 (`kit/install.sh`). `install.sh` writes `spec/changes/<old>-to-<new>.diff` when git and the tag `v<old>` exist. Projects from before 0.5 are refused.
+- The kit is general: all app values (name, platform, executable, bundle id, resources, text tools, data file name) are in `app/app.json`. The kit reads them with `plutil`. Text-tool tests are every `app/tests/<tool>/*.in`.
+- The general builder rules and "Finished means" moved from `SPEC.md` to `BUILDER.md`. `SPEC.md` keeps its section numbers, so references stay correct.
+- Checked: a copy of the reference build code with the new `spec/` passes all tests, pictures included. A broken expected file still fails.
+
+Still to do, in this order: item 1 (internal structure), item 8 (allowed libraries, from `app.json` or `SPEC.md`), item 3 (`texts.json`, `engine.json`), item 2 (rule IDs), the `kit/method/` documents, then the release (tag `v0.6`), the reference build update in place, and the empty-folder build. Open question to the owner: the remote is GitHub, but the plan says GitLab.
 
 ## Next steps
 
@@ -81,14 +92,14 @@ Dropped from the earlier plan: the weather app skeleton inside this repository, 
 
 Follow this order for every behaviour or rule change:
 
-1. Change the rule in `SPEC.md` (or `engine-rules.md`, `design-values.json`).
-2. Change the reference model in `maintainer/ref/` the same way.
-3. Add or change tests: inputs in `test-data/*.in`, scripts in `test-data/scripts/`.
-4. `node maintainer/regenerate.mjs`, then read every changed expected file and make sure the change is what the rule says.
-5. For chess results, also run `bash maintainer/crosscheck/run.sh` (second, independent implementation; `best` takes minutes).
+1. Change the rule in `app/SPEC.md` (or `app/engine-rules.md`, `app/design-values.json`).
+2. Change the reference model in `tools/ref/` the same way.
+3. Add or change tests: inputs in `app/tests/chess-tool/*.in`, scripts in `app/tests/scripts/`.
+4. `node tools/regenerate.mjs`, then read every changed expected file and make sure the change is what the rule says.
+5. For chess results, also run `bash tools/crosscheck/run.sh` (second, independent implementation; `best` takes minutes).
 6. Raise `VERSION` and add an entry to `CHANGES.md`.
 
-Check a test really catches its bug: break the reference model on purpose (see `maintainer/README.md`) and confirm `run-tests.sh` fails.
+Check a test really catches its bug: break the reference model on purpose (see `tools/README.md`) and confirm `kit/run-tests.sh` fails.
 
 ## Lessons so far
 
@@ -99,6 +110,6 @@ Check a test really catches its bug: break the reference model on purpose (see `
 - **Approved reference pictures can be wrong (method).** Check them also against the design values with numbers (for example a few pixel colours), not only by eye.
 - **Measure before you trust a tolerance (method).** Compare two good builds to find the normal difference (here 7.9 per cell), then set the tolerance just above it (here 12, not 24).
 - The picture test (8 × 8 pixel cells, tolerance 24, at most 12 different cells) misses very small differences such as one wrong letter. The scripts cover text.
-- Scripts use only tools that macOS includes. `update-project.sh` uses `tar`, not `rsync`. For a time limit use `perl -e 'alarm shift; exec @ARGV' N cmd` (exit code 142), because macOS has no `timeout`.
+- Scripts use only tools that macOS includes. `kit/install.sh` uses `tar`, not `rsync`. Read JSON with `plutil -extract KEY raw -o - FILE`; it ends each value with a newline. For a time limit use `perl -e 'alarm shift; exec @ARGV' N cmd` (exit code 142), because macOS has no `timeout`.
 - A test checked only against the reference model cannot find a format mistake in the model. The first real build found that the model left out the empty line after the last `state` (fixed in 0.5.1). Read expected files against the exact words of `SPEC.md`, not only against the model.
 - A builder that stops and reports a conflict inside `spec/` is right. Check the report against the package before you blame the build.

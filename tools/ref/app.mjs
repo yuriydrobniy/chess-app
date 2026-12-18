@@ -1,7 +1,7 @@
 // Reference model of the app behaviour, driven by test scripts.
 import * as A from './a.mjs';import{san}from'./tool.mjs';import fs from 'fs';import os from 'os';import path from 'path';
 const S='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-const DV=JSON.parse(fs.readFileSync(new URL('../../design-values.json',import.meta.url),'utf8'));
+const DV=JSON.parse(fs.readFileSync(new URL('../../app/design-values.json',import.meta.url),'utf8'));
 const nm=s=>'abcdefgh'[s&7]+((s>>3)+1),sq=n=>n.charCodeAt(0)-97+8*(n[1]-1);
 function replay(moves){let P=A.parse(S),H=[],sans=[];for(const u of moves){if(A.outcome(P,A.moves(P),H))return null;const m=A.moves(P).find(x=>A.uci(x)===u);if(!m)return null;sans.push(san(P,m));H.push(A.key(P));P=m.N}return{P,H,sans,o:A.outcome(P,A.moves(P),H)}}
 export class App{

@@ -2,6 +2,18 @@
 
 The newest version is first. When the package is updated, the agent applies every change after the version it last built.
 
+## 0.6 (in progress)
+
+New package layout. The app's behaviour does not change. Your code needs no change; only the commands and the paths in `spec/` change.
+
+- `spec/` has a new layout: `BUILDER.md` (how you work), `app/` (what to build), `kit/` (how to build and check). See `spec/BUILDER.md` section 1.
+- New commands: `bash spec/kit/build.sh` and `bash spec/kit/run-tests.sh`. The old `spec/build.sh` and `spec/run-tests.sh` are gone.
+- The general rules for the agent and the general "Finished means" points moved from `SPEC.md` sections 1, 2 and 9 to `BUILDER.md`. The rules themselves are the same.
+- Paths: `pieces/` is now `app/assets/pieces/`. `test-data/*.in` and `*.expected` are now `app/tests/chess-tool/`. `test-data/scripts/` and `test-data/pictures/` are now `app/tests/scripts/` and `app/tests/pictures/`. In the app bundle, the folder is still `Contents/Resources/pieces/`.
+- New: `app/app.json`, with the app name, targets and resources for the kit scripts.
+- After an update, `spec/changes/<old>-to-<new>.diff` can show every changed line.
+- `kit/install.sh` replaces `update-project.sh`. It does not update projects from before 0.5.
+
 ## 0.5.3
 
 The 11 decisions of the reference build are rules now. An app that already made these choices needs only the new script commands.

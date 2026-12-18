@@ -1,6 +1,6 @@
 import json,os
 HERE=os.path.dirname(os.path.abspath(__file__));PKG=os.path.abspath(os.path.join(HERE,'..','..'))
-D=json.load(open(os.path.join(PKG,'design-values.json')));C=D['colors'];O=D['opacity'];R=D['cornerRadius'];T=D['text'];o=[]
+D=json.load(open(os.path.join(PKG,'app','design-values.json')));C=D['colors'];O=D['opacity'];R=D['cornerRadius'];T=D['text'];o=[]
 W={'regular':400,'medium':500,'semibold':600}
 def box(x,y,w,h,bg,r=0,op=1,extra='',t=''):o.append(f'<div style="position:absolute;box-sizing:border-box;left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{C.get(bg,bg)};border-radius:{r}px;opacity:{op};{extra}">{t}</div>')
 def txt(x,y,w,h,s,k,al=None,color=None):
@@ -22,7 +22,7 @@ def main(fen,last,sel,legal,status,mv):
             if j==0:o.append(f'<div style="{st}left:{x+4}px;top:{y+4}px;line-height:1">{8-i}</div>')
             if i==7:o.append(f'<div style="{st}left:{x}px;width:{S-4}px;text-align:right;top:{y+S-16}px;line-height:1">{n[0]}</div>')
             if n in P:
-                w=P[n].isupper();z=D['square']['pieceSize'];o.append(f'<img src="file://{PKG}/pieces/{"w" if w else "b"}{P[n].upper()}.png" style="position:absolute;left:{x+(S-z)/2}px;top:{y+(S-z)/2}px;width:{z}px;height:{z}px">')
+                w=P[n].isupper();z=D['square']['pieceSize'];o.append(f'<img src="file://{PKG}/app/assets/pieces/{"w" if w else "b"}{P[n].upper()}.png" style="position:absolute;left:{x+(S-z)/2}px;top:{y+(S-z)/2}px;width:{z}px;height:{z}px">')
             if n in legal:
                 q=D['square'];d=q['legalRingDiameter' if n in P else 'legalDotDiameter'];box(x+(S-d)/2,y+(S-d)/2,d,d,'transparent' if n in P else 'legalMarker',d,O['legalMarker'],f'border:{q["legalRingLineWidth"]}px solid {C["legalMarker"]}' if n in P else '')
     s=M['status'];box(s['x'],s['y'],s['width'],s['height'],'panel',R['panel']);txt(s['x']+12,s['y'],s['width']-24,s['height'],status,'status')
