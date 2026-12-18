@@ -38,12 +38,16 @@ The structure must be a **reusable project architecture**, not a package for man
 
 **Reference build:** `/Users/ded/Work/1sandbox/chess-app-reference`. No git, by the owner's choice. Backup of the 0.2 state: `/Users/ded/Work/1sandbox/chess-app-reference-0.2-backup.tar.gz`. A builder session updated it from 0.2 to 0.5 on 2026-12-14. The owner did `CHECKLIST.md` on 2026-12-16 with the 0.5 code: all OK. It has package 0.5.3 now. The builder added the `pointer-*` script commands on 2026-12-16; all tests pass, pictures included, and `DECISIONS.md` lists no decisions. The old 0.2 package files are in `old-package-files-20261214-141203/` there; the owner can delete them.
 
-The owner's saved game from 2026-12-09 is at `~/Library/Application Support/LocalChess/game.json.before-check`. The owner kept the new game from the manual check (2026-12-16). Before the next manual check, rename the current `game.json` the same way.
+**Empty-folder build (2026-12-18), the first real test of the goal: passed.** `/Users/ded/Work/1sandbox/chess-app-v2`, built from package 0.5.3 by a new Claude Code session on Sonnet 5.5, with only the printed prompt. `spec/` unchanged, all tests pass (pictures included), same computer moves, 2848 lines of Swift (reference: 2549). It wrote 30 decisions; only one is visible to a user (title bar, below). Two differences to the reference build, **not fixed, by the owner's choice** (chess polish does not serve the main goal):
+- **Scrim:** the new build gives the exact design value (black 0.6 over `#EBD9B8` = 94, 87, 74); the reference build and so `design/03` and `design/04` are lighter (111, 103, 86). SwiftUI mixes `Rectangle().fill(color.opacity(x))` differently from `color.opacity(x)` as a layer. Largest cell difference 19; the tolerance 24 hides it. Without the scrim pictures, the largest cell difference between the two builds is 7.9, so a tolerance of 12 would work.
+- **Title bar:** the reference build forces dark appearance, the new build forces light (`NSAppearance(named: .aqua)`). The spec says only "looks the same in light and dark mode". Add one sentence ("dark title bar") when the spec is changed anyway.
+
+The owner's saved game from 2026-12-09 is at `~/Library/Application Support/LocalChess/game.json.before-check`. The owner kept the new game from the manual check (2026-12-16). Before the next manual check, rename the current `game.json` the same way. Both builds use the same saved-game file.
 
 ## Next steps
 
-1. Version 0.6, restructure, as described below. The owner agreed to the plan on 2026-12-14.
-2. Build from an empty folder and compare with the reference build. This is the real test of the goal.
+1. Version 0.6, restructure, as described below. The owner agreed to the plan on 2026-12-14. Put the lessons marked **(method)** below into `kit/method/`, so every new app gets them.
+2. After 0.6, build again from an empty folder, if possible with an agent from another company. This is the next real test.
 
 ## Planned for 0.6
 
@@ -89,7 +93,11 @@ Check a test really catches its bug: break the reference model on purpose (see `
 ## Lessons so far
 
 - Two independent engine implementations caught real mistakes, including two wrong repetition examples. Keep cross-checking.
-- Every builder decision in `DECISIONS.md` is a gap in the spec. Turn it into a rule.
+- **Focus on the main goal (method).** The goal is a reusable method to build apps from a spec, not a perfect chess app. Chess is the first example. Before each piece of work, ask: does it make the method better, or only chess? The owner stopped chess polish twice (2026-12-16, 2026-12-18).
+- **Not every builder decision needs a rule (method).** Add a rule only if two builds differ in something a user can see or feel, or if the tests cannot pass without it. Leave free what only the test tools or the inside of the code see. Every rule makes the spec longer and harder to follow. (Replaces the older lesson "every decision is a gap, turn it into a rule"; that led to 0.5.3, which was more than the goal needed.)
+- **A second build from an empty folder finds what one build never finds (method).** The reference build had a wrong scrim, and the owner approved its pictures by eye. Only a second, independent build showed it. Do one for every release, with a different model or agent.
+- **Approved reference pictures can be wrong (method).** Check them also against the design values with numbers (for example a few pixel colours), not only by eye.
+- **Measure before you trust a tolerance (method).** Compare two good builds to find the normal difference (here 7.9 per cell), then set the tolerance just above it (here 12, not 24).
 - The picture test (8 × 8 pixel cells, tolerance 24, at most 12 different cells) misses very small differences such as one wrong letter. The scripts cover text.
 - Scripts use only tools that macOS includes. `update-project.sh` uses `tar`, not `rsync`. For a time limit use `perl -e 'alarm shift; exec @ARGV' N cmd` (exit code 142), because macOS has no `timeout`.
 - A test checked only against the reference model cannot find a format mistake in the model. The first real build found that the model left out the empty line after the last `state` (fixed in 0.5.1). Read expected files against the exact words of `SPEC.md`, not only against the model.
