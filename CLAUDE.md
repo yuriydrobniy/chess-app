@@ -63,7 +63,9 @@ Done (2026-12-18):
 - `kit/method/`: `README.md` (index), `maintaining.md` (change order, release steps, all method lessons in general words). The lessons in this file stay as the chess history.
 - The builder now reads about 7173 words (`SPEC.md`, `engine-rules.md`, `BUILDER.md`, `architecture.md`, `libraries.md`) instead of 4988 in 0.5.3. Watch in the empty-folder build whether the longer text causes mistakes.
 
-Still to do, in this order: the release (tag `v0.6`), the reference build update in place, and the empty-folder build.
+- **Release 0.6 (2026-12-18):** commit tagged `v0.6`, local only. The reference build is updated in place with the tested refactor (`chess-app-reference-0.6-structure.tar.gz`); all tests pass, pictures with 0 different cells. Backup of its 0.5.3 state: `/Users/ded/Work/1sandbox/chess-app-reference-0.5.3-backup.tar.gz`. Not done yet: the owner's `CHECKLIST.md` check of the real window (the code changed inside), the empty-folder build, and the push of the commits and tags.
+
+Still to do: the empty-folder build of 0.6, if possible with an agent from another company; then the owner's checklist; then push.
 
 ## Next steps
 
