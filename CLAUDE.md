@@ -6,7 +6,7 @@ This file is for you only. `kit/install.sh` copies only `BUILDER.md`, `app/`, `k
 
 ## Goal
 
-The owner (Yuel, a React Native and frontend developer) wants to share **everything needed to build the app** (specs, logic, data, images, tests, tools), but never the app or its source code. The repository goes to GitLab. Anyone downloads it and gives it to an AI agent. Any AI agent on any Mac should build **almost the same app**: same rules, features, texts and computer moves; nearly the same look. The code inside may differ.
+The owner (Yuel, a React Native and frontend developer) wants to share **everything needed to build the app** (specs, logic, data, images, tests, tools), but never the app or its source code. The repository is on GitHub (`yuriydrobniy/chess-app`; GitHub, not GitLab, decided 2026-12-18). Anyone downloads it and gives it to an AI agent. Any AI agent on any Mac should build **almost the same app**: same rules, features, texts and computer moves; nearly the same look. The code inside may differ.
 
 The structure must be a **reusable project architecture**, not a package for many apps. One repository holds one app. For a new app (for example weather), the owner makes a new repository with the same structure and only that app's files. The structure includes normal maintenance: versions, updates, change lists, tests.
 
@@ -53,7 +53,7 @@ Done (2026-12-18):
 - The general builder rules and "Finished means" moved from `SPEC.md` to `BUILDER.md`. `SPEC.md` keeps its section numbers, so references stay correct.
 - Checked: a copy of the reference build code with the new `spec/` passes all tests, pictures included. A broken expected file still fails.
 
-Still to do, in this order: item 1 (internal structure), item 8 (allowed libraries, from `app.json` or `SPEC.md`), item 3 (`texts.json`, `engine.json`), item 2 (rule IDs), the `kit/method/` documents, then the release (tag `v0.6`), the reference build update in place, and the empty-folder build. Open question to the owner: the remote is GitHub, but the plan says GitLab.
+Still to do, in this order: item 1 (internal structure), item 8 (allowed libraries, from `app.json` or `SPEC.md`), item 3 (`texts.json`, `engine.json`), item 2 (rule IDs), the `kit/method/` documents, then the release (tag `v0.6`), the reference build update in place, and the empty-folder build.
 
 ## Next steps
 
@@ -65,7 +65,7 @@ Still to do, in this order: item 1 (internal structure), item 8 (allowed librari
 1. **Fixed internal structure in the spec**, general for any app: `Core` (domain logic, no UI), `AppCore` (all app state; one function *state + event → new state + effects*), `Effects` and adapters (storage, computer opponent; for other apps network, clock, location), `UI` (draws state, turns input into events, no logic), `Tools` (`chess-tool`, `--snapshot`, `--script`).
 2. **Rule IDs** such as `R-UNDO-2`. Every test script lists the rules it checks. `CHANGES.md` lists changed IDs.
 3. **More data files:** `texts.json` (all visible texts) and `engine.json` (piece values, bonuses, depth).
-4. **git** with a tag per version, stored on GitLab. The install script gives the builder the exact diff since its version (read from the first line of `DECISIONS.md`), for example `spec/changes/0.5-to-0.6.diff`.
+4. **git** with a tag per version, stored on GitHub. The install script gives the builder the exact diff since its version (read from the first line of `DECISIONS.md`), for example `spec/changes/0.5-to-0.6.diff`.
 5. **Repository layout:** `app/` holds what to build (chess only). `kit/` holds how to build (the same in every app repository). `tools/` holds the maintainer tools, now shared.
 
    ```
@@ -81,7 +81,7 @@ Still to do, in this order: item 1 (internal structure), item 8 (allowed librari
                          each with its own README and dependency file
    ```
 
-6. **Builder flow:** clone the repository (or download a GitLab release ZIP), run `bash chess-app/kit/install.sh <project-folder>`, give the printed prompt to the AI. Update: `git pull`, then the same command. `install.sh` replaces `update-project.sh`. It copies `app/` and `kit/` into `<project>/spec/`; `tools/` stays in the repository.
+6. **Builder flow:** clone the repository (or download a GitHub release ZIP), run `bash chess-app/kit/install.sh <project-folder>`, give the printed prompt to the AI. Update: `git pull`, then the same command. `install.sh` replaces `update-project.sh`. It copies `app/` and `kit/` into `<project>/spec/`; `tools/` stays in the repository.
 7. **Two kinds of builds:** the reference build is updated in place; each release is also built from an empty folder.
 
 Dropped from the earlier plan: the weather app skeleton inside this repository, and a separate app-kit repository. The weather app will be its own repository later, started from a copy of `kit/`. That is the real test that the kit is general.
