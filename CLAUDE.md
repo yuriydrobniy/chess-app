@@ -65,7 +65,9 @@ Done (2026-12-18):
 
 - **Release 0.6 (2026-12-18):** commit tagged `v0.6`, local only. The reference build is updated in place with the tested refactor (`chess-app-reference-0.6-structure.tar.gz`); all tests pass, pictures with 0 different cells. Backup of its 0.5.3 state: `/Users/ded/Work/1sandbox/chess-app-reference-0.5.3-backup.tar.gz`. Not done yet: the owner's `CHECKLIST.md` check of the real window (the code changed inside), the empty-folder build, and the push of the commits and tags.
 
-Still to do: the empty-folder build of 0.6, if possible with an agent from another company; then the owner's checklist; then push.
+- **Empty-folder build of 0.6 (2026-12-21): passed.** `/Users/ded/Work/1sandbox/chess-app-v3`, a new Claude Code session on Sonnet 5.5, with only the printed prompt (same company and model as the 0.5.3 test, so not yet the planned agent from another company). I checked it myself, not only its report: `spec/` unchanged, clean build OK, all tests pass, `check-rules.sh` OK, 2800 lines of Swift in the required targets `ChessCore`, `ChessAppCore`, `LocalChess`, `chess-tool`, no libraries. Largest cell difference to the reference pictures: 8 (6 to 8 without the scrim), 20 in the two scrim pictures (the known scrim difference; v3 gives the same colour as v2). 15 decisions; none goes against the spec, and none is visible to a user except the dark title bar, which matches the reference build. The longer spec (7173 words) caused no mistakes that the tests or I found.
+
+Still to do: the owner's `CHECKLIST.md` check of the reference build (its code changed inside); then push the commits and tags. Later, if possible, an empty-folder build by an agent from another company.
 
 ## Next steps
 
