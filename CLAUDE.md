@@ -36,7 +36,7 @@ The structure must be a **reusable project architecture**, not a package for man
 | `app/design/` | Ready. 9 pictures from the reference build, approved by the owner on 2026-12-16 |
 | All scripts and `kit/platform/macos-swift/compare-images.swift` | Work on a real Mac (2026-12-16). The picture test finds real differences (more than 2000 cells between two different pictures) |
 
-**Reference build:** `/Users/ded/Work/1sandbox/chess-app-reference`. No git, by the owner's choice. Backup of the 0.2 state: `/Users/ded/Work/1sandbox/chess-app-reference-0.2-backup.tar.gz`. A builder session updated it from 0.2 to 0.5 on 2026-12-14. The owner did `CHECKLIST.md` on 2026-12-16 with the 0.5 code: all OK. It has package 0.5.3 now. The builder added the `pointer-*` script commands on 2026-12-16; all tests pass, pictures included, and `DECISIONS.md` lists no decisions. The old 0.2 package files are in `old-package-files-20261214-141203/` there; the owner can delete them.
+**Reference build:** `/Users/ded/Work/1sandbox/chess-app-reference`. No git, by the owner's choice. Backup of the 0.2 state: `/Users/ded/Work/1sandbox/chess-app-reference-0.2-backup.tar.gz`. A builder session updated it from 0.2 to 0.5 on 2026-12-14. The owner did `CHECKLIST.md` on 2026-12-16 with the 0.5 code: all OK. It has package 0.6 now (updated 2026-12-18); the owner did `CHECKLIST.md` again with the 0.6 code: all OK (reported 2026-12-28). The builder added the `pointer-*` script commands on 2026-12-16; all tests pass, pictures included, and `DECISIONS.md` lists no decisions. The old 0.2 package files are in `old-package-files-20261214-141203/` there; the owner can delete them.
 
 **Empty-folder build (2026-12-18), the first real test of the goal: passed.** `/Users/ded/Work/1sandbox/chess-app-v2`, built from package 0.5.3 by a new Claude Code session on Sonnet 5.5, with only the printed prompt. `spec/` unchanged, all tests pass (pictures included), same computer moves, 2848 lines of Swift (reference: 2549). It wrote 30 decisions; only one is visible to a user (title bar, below). Two differences to the reference build, **not fixed, by the owner's choice** (chess polish does not serve the main goal):
 - **Scrim:** the new build gives the exact design value (black 0.6 over `#EBD9B8` = 94, 87, 74); the reference build and so `design/03` and `design/04` are lighter (111, 103, 86). SwiftUI mixes `Rectangle().fill(color.opacity(x))` differently from `color.opacity(x)` as a layer. Largest cell difference 19; the tolerance 24 hides it. Without the scrim pictures, the largest cell difference between the two builds is 7.9, so a tolerance of 12 would work.
@@ -69,7 +69,9 @@ Done (2026-12-18):
 
 - **Published (2026-12-28):** the owner pushed `main` and the tags `v0.5` to `v0.6`. Checked: the tags on GitHub are the same as the local ones, and `install.sh` from a fresh GitHub clone updates a 0.5.3 project and writes the diff. An agent's shell has no GitHub sign-in; the owner pushes.
 
-Still to do: the owner's `CHECKLIST.md` check of the reference build (its code changed inside). Later, if possible, an empty-folder build by an agent from another company.
+- **Manual check of 0.6:** the owner did `CHECKLIST.md` on the reference build: all OK (reported 2026-12-28). Release 0.6 is complete.
+
+Still to do, if possible: an empty-folder build by an agent from another company.
 
 ## Next steps
 
