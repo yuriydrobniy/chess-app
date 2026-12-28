@@ -26,7 +26,7 @@ The structure must be a **reusable project architecture**, not a package for man
 - **License: PolyForm Noncommercial 1.0.0** for the whole repository, also for apps built from it (decided 2026-12-14). The repository is public. The owner plans a store later and will sell commercial licenses (dual licensing). `LICENSE` starts with the `Required Notice:` line; keep that line and the official text unchanged. `kit/install.sh` copies `LICENSE` into the builder's `spec/`. Accept outside contributions only if the contributor agrees to any license, also a commercial one. A change to a less strict license is possible later; a stricter one is not possible for copies already given.
 - Write plain, simple English in all shared files.
 
-## Current state (package version 0.6, tagged locally, not published)
+## Current state (package version 0.6, published on GitHub 2026-12-28)
 
 | Part | State |
 |---|---|
@@ -47,7 +47,7 @@ The owner's saved game from 2026-12-09 is at `~/Library/Application Support/Loca
 ## Progress of 0.6
 
 Done (2026-12-18):
-- Git tags `v0.5`, `v0.5.1`, `v0.5.2`, `v0.5.3` on the last commit of each version. They are local only; push them with the next push.
+- Git tags `v0.5`, `v0.5.1`, `v0.5.2`, `v0.5.3` on the last commit of each version. Pushed on 2026-12-28.
 - Plan item 5 (layout) and item 6 (`kit/install.sh`). `install.sh` writes `spec/changes/<old>-to-<new>.diff` when git and the tag `v<old>` exist. Projects from before 0.5 are refused.
 - The kit is general: all app values (name, platform, executable, bundle id, resources, text tools, data file name) are in `app/app.json`. The kit reads them with `plutil`. Text-tool tests are every `app/tests/<tool>/*.in`.
 - The general builder rules and "Finished means" moved from `SPEC.md` to `BUILDER.md`. `SPEC.md` keeps its section numbers, so references stay correct.
@@ -67,7 +67,9 @@ Done (2026-12-18):
 
 - **Empty-folder build of 0.6 (2026-12-21): passed.** `/Users/ded/Work/1sandbox/chess-app-v3`, a new Claude Code session on Sonnet 5.5, with only the printed prompt (same company and model as the 0.5.3 test, so not yet the planned agent from another company). I checked it myself, not only its report: `spec/` unchanged, clean build OK, all tests pass, `check-rules.sh` OK, 2800 lines of Swift in the required targets `ChessCore`, `ChessAppCore`, `LocalChess`, `chess-tool`, no libraries. Largest cell difference to the reference pictures: 8 (6 to 8 without the scrim), 20 in the two scrim pictures (the known scrim difference; v3 gives the same colour as v2). 15 decisions; none goes against the spec, and none is visible to a user except the dark title bar, which matches the reference build. The longer spec (7173 words) caused no mistakes that the tests or I found.
 
-Still to do: the owner's `CHECKLIST.md` check of the reference build (its code changed inside); then push the commits and tags. Later, if possible, an empty-folder build by an agent from another company.
+- **Published (2026-12-28):** the owner pushed `main` and the tags `v0.5` to `v0.6`. Checked: the tags on GitHub are the same as the local ones, and `install.sh` from a fresh GitHub clone updates a 0.5.3 project and writes the diff. An agent's shell has no GitHub sign-in; the owner pushes.
+
+Still to do: the owner's `CHECKLIST.md` check of the reference build (its code changed inside). Later, if possible, an empty-folder build by an agent from another company.
 
 ## Next steps
 
